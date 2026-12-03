@@ -72,7 +72,7 @@ flowchart TD
 ## Execution Instructions
 
 ### Option A: Run on Google Colab (Recommended)
-1. Download notebooks/Pipeline_Seleccion_Portafolio_XGBoost.ipynb from this repository.
+1. Download [notebooks/quantitative-alpha-sp500-xgboost.ipynb](notebooks/quantitative-alpha-sp500-xgboost.ipynb) from this repository.
 2. Open the notebook in [Google Colab](https://colab.research.google.com/).
 3. Mount your Google Drive in *Cell 1A* (the notebook automatically creates the directory structure for cached datasets, charts, and trained models).
 4. Run all cells sequentially from *Zone 1* through *Zone 4* (Runtime -> Run all).
