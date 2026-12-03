@@ -1,6 +1,6 @@
 # Quantitative Portfolio Selection System vs. S&P 500 via Dual XGBoost Architecture
 
-Thesis project focused on the design, out-of-sample validation, and financial backtesting of a supervised machine learning engine for selecting *S&P 500* equities capable of generating excess returns (*Alpha) over the passive **VOO* benchmark. The system integrates macroeconomic volatility regime filters (*^VIX*) and empirically evaluates the structural impact of the technology sector following the Artificial Intelligence market surge.
+Thesis project focused on the design, out-of-sample validation, and financial backtesting of a supervised machine learning engine for selecting *S&P 500* equities capable of generating excess returns (*Alpha*) over the passive *VOO* benchmark. The system integrates macroeconomic volatility regime filters (*^VIX*) and empirically evaluates the structural impact of the technology sector following the Artificial Intelligence market surge.
 
 ---
 
@@ -32,13 +32,14 @@ flowchart TD
         D2 --> D3[Out-of-Sample Comparison<br/>With Tech vs. Non-Tech vs. VOO]
     end
 
+```
 
 ---
 
 ## Methodological Breakdown by Zone
 
 1. *Zone 1 — Data Ingestion & Financial Diagnostics (1A – 1D):*
-   * Automated download with local caching (.parquet) of daily adjusted series (2018–2026) for *100 representative equities across all 11 GICS sectors of the S&P 500, the *VOO* ETF, and the *^VIX** volatility index.
+   * Automated download with local caching (.parquet) of daily adjusted series (2018–2026) for 100 representative equities across all 11 GICS sectors of the S&P 500, the *VOO* ETF, and the *^VIX* volatility index.
    * Exploratory analysis of nominal prices, single-stock capital simulator against VOO, and Base-100 normalized sector comparison to diagnose post-AI market concentration.
 
 2. *Zone 2 — Stationary Feature Engineering & Dual Targets (2A – 2C):*
@@ -65,7 +66,6 @@ flowchart TD
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | *Dual Model NON-TECH (75 stocks)* | *$17,740.79* | *+77.41%* | *+38.78%* | *1.97* | *-5.75%* |
 | *Dual Model WITH TECH (100 stocks)* | $13,780.59 | +37.81% | +20.12% | 0.76 | -12.38% |
-| **Passive S&P 500 Benchmark
 
 ---
 
@@ -79,16 +79,18 @@ flowchart TD
 
 ### Option B: Local Execution (Python 3.10+)
 1. Clone this repository:
-   bash
-   git clone [https://github.com/YOUR_USERNAME/quantitative-alpha-sp500-xgboost.git](https://github.com/YOUR_USERNAME/quantitative-alpha-sp500-xgboost.git)
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/quantitative-alpha-sp500-xgboost.git
    cd quantitative-alpha-sp500-xgboost
-   
+   ```
+
 2. Create a virtual environment and install dependencies:
-   bash
+   ```bash
    python -m venv venv
    source venv/bin/activate        # On Windows: venv\Scripts\activate
    pip install -r requirements.txt
-   
+   ```
+
 3. Open Jupyter Notebook or VS Code, set BASE_DIR in *Cell 1A* to a local folder (e.g., ./output), and run the cells in order.
 
 ---
