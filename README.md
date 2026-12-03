@@ -2,6 +2,21 @@
 
 Thesis project focused on the design, out-of-sample validation, and financial backtesting of a supervised machine learning engine for selecting *S&P 500* equities capable of generating excess returns (*Alpha*) over the passive *VOO* benchmark. The system integrates macroeconomic volatility regime filters (*^VIX*) and empirically evaluates the structural impact of the technology sector following the Artificial Intelligence market surge.
 
+### Universo de compañías descargado por el notebook
+
+El notebook descarga 100 compañías del S&P 500. A continuación se muestran sus códigos bursátiles y el sector asignado en el notebook. También descarga *VOO* como benchmark y *^VIX* como índice de volatilidad; estos no forman parte de las 100 compañías.
+
+| Sector (según el notebook) | Códigos de compañía |
+| :--- | :--- |
+| Technology | NVDA, MSFT, AAPL, AVGO, ORCL, CRM, AMD, ADBE, CSCO, ACN, IBM, INTU, QCOM, TXN, AMAT, NOW, ADI, MU |
+| Communication | GOOGL, META, NFLX, DIS, TMUS, VZ, CMCSA |
+| Financials | JPM, BAC, WFC, GS, MS, BLK, C, V, MA, AXP, SPGI, CB, PGR |
+| Healthcare | LLY, UNH, JNJ, ABBV, MRK, TMO, ABT, DHR, PFE, AMGN, ISRG, SYK, GILD |
+| Industrials | DE, UNP, CAT, HON, GE, UPS, RTX, BA, LMT, ETN, ADP, MMM, ITW |
+| Consumer_Defensive | PG, KO, PEP, COST, WMT, PM, MDLZ, CL, MO, TGT, KMB, GIS |
+| Consumer_Cyclical | AMZN, TSLA, HD, MCD, NKE, LOW, SBUX, TJX, BKNG, MAR, F, GM |
+| Energy_Materials_Utils | XOM, CVX, COP, SLB, EOG, LIN, APD, SHW, FCX, NEE, DUK, SO |
+
 ---
 
 ## Pipeline Architecture (4 Zones)
@@ -87,7 +102,7 @@ flowchart TD
 2. Create a virtual environment and install dependencies:
    ```bash
    python -m venv venv
-   source venv/bin/activate        # On Windows: venv\Scripts\activate
+   source venv/bin/activate        # On Windows: venv\\Scripts\\activate
    pip install -r requirements.txt
    ```
 
