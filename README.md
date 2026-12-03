@@ -28,7 +28,7 @@ flowchart TD
 
     subgraph Z4 [Zone 4: Portfolio Backtesting & Final Experiment]
         C4 --> D1[Cross-Sectional Top-K Ranking<br/>Score = Prob × Alpha_pred]
-        D1 --> D2[Risk Management<br/>-5% Stop-Loss | VIX <= 32 | Commissions]
+      D1 --> D2[Risk Management<br/>-5% Stop-Loss, VIX <= 32, Commissions]
         D2 --> D3[Out-of-Sample Comparison<br/>With Tech vs. Non-Tech vs. VOO]
     end
 
