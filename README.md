@@ -2,20 +2,20 @@
 
 Thesis project focused on the design, out-of-sample validation, and financial backtesting of a supervised machine learning engine for selecting *S&P 500* equities capable of generating excess returns (*Alpha*) over the passive *VOO* benchmark. The system integrates macroeconomic volatility regime filters (*^VIX*) and empirically evaluates the structural impact of the technology sector following the Artificial Intelligence market surge.
 
-### Universo de compañías descargado por el notebook
+### Company Universe Downloaded by the Notebook
 
-El notebook descarga 100 compañías del S&P 500. A continuación se muestran sus códigos bursátiles y el sector asignado en el notebook. También descarga *VOO* como benchmark y *^VIX* como índice de volatilidad; estos no forman parte de las 100 compañías.
+The notebook downloads 100 S&P 500 companies. Their ticker symbols and the sector assigned by the notebook are listed below, along with each company's common business name. It also downloads *VOO* as the benchmark and *^VIX* as the volatility index; neither is part of the 100-company universe.
 
-| Sector (según el notebook) | Códigos de compañía |
+| Sector (as assigned by the notebook) | Company tickers and common business names |
 | :--- | :--- |
-| Technology | NVDA, MSFT, AAPL, AVGO, ORCL, CRM, AMD, ADBE, CSCO, ACN, IBM, INTU, QCOM, TXN, AMAT, NOW, ADI, MU |
-| Communication | GOOGL, META, NFLX, DIS, TMUS, VZ, CMCSA |
-| Financials | JPM, BAC, WFC, GS, MS, BLK, C, V, MA, AXP, SPGI, CB, PGR |
-| Healthcare | LLY, UNH, JNJ, ABBV, MRK, TMO, ABT, DHR, PFE, AMGN, ISRG, SYK, GILD |
-| Industrials | DE, UNP, CAT, HON, GE, UPS, RTX, BA, LMT, ETN, ADP, MMM, ITW |
-| Consumer_Defensive | PG, KO, PEP, COST, WMT, PM, MDLZ, CL, MO, TGT, KMB, GIS |
-| Consumer_Cyclical | AMZN, TSLA, HD, MCD, NKE, LOW, SBUX, TJX, BKNG, MAR, F, GM |
-| Energy_Materials_Utils | XOM, CVX, COP, SLB, EOG, LIN, APD, SHW, FCX, NEE, DUK, SO |
+| Technology | NVDA — NVIDIA; MSFT — Microsoft; AAPL — Apple; AVGO — Broadcom; ORCL — Oracle; CRM — Salesforce; AMD — Advanced Micro Devices; ADBE — Adobe; CSCO — Cisco; ACN — Accenture; IBM — IBM; INTU — Intuit; QCOM — Qualcomm; TXN — Texas Instruments; AMAT — Applied Materials; NOW — ServiceNow; ADI — Analog Devices; MU — Micron Technology |
+| Communication | GOOGL — Alphabet (Class A); META — Meta Platforms; NFLX — Netflix; DIS — The Walt Disney Company; TMUS — T-Mobile US; VZ — Verizon; CMCSA — Comcast |
+| Financials | JPM — JPMorgan Chase; BAC — Bank of America; WFC — Wells Fargo; GS — Goldman Sachs; MS — Morgan Stanley; BLK — BlackRock; C — Citigroup; V — Visa; MA — Mastercard; AXP — American Express; SPGI — S&P Global; CB — Chubb; PGR — Progressive |
+| Healthcare | LLY — Eli Lilly; UNH — UnitedHealth Group; JNJ — Johnson & Johnson; ABBV — AbbVie; MRK — Merck; TMO — Thermo Fisher Scientific; ABT — Abbott Laboratories; DHR — Danaher; PFE — Pfizer; AMGN — Amgen; ISRG — Intuitive Surgical; SYK — Stryker; GILD — Gilead Sciences |
+| Industrials | DE — Deere & Company (John Deere); UNP — Union Pacific; CAT — Caterpillar; HON — Honeywell; GE — GE Aerospace; UPS — UPS (United Parcel Service); RTX — RTX; BA — Boeing; LMT — Lockheed Martin; ETN — Eaton; ADP — ADP (Automatic Data Processing); MMM — 3M; ITW — Illinois Tool Works |
+| Consumer Defensive | PG — Procter & Gamble; KO — Coca-Cola; PEP — PepsiCo; COST — Costco Wholesale; WMT — Walmart; PM — Philip Morris International; MDLZ — Mondelēz International; CL — Colgate-Palmolive; MO — Altria Group; TGT — Target; KMB — Kimberly-Clark; GIS — General Mills |
+| Consumer Cyclical | AMZN — Amazon; TSLA — Tesla; HD — The Home Depot; MCD — McDonald's; NKE — Nike; LOW — Lowe's; SBUX — Starbucks; TJX — TJX Companies; BKNG — Booking Holdings; MAR — Marriott International; F — Ford Motor Company; GM — General Motors |
+| Energy, Materials, and Utilities | XOM — Exxon Mobil; CVX — Chevron; COP — ConocoPhillips; SLB — SLB (formerly Schlumberger); EOG — EOG Resources; LIN — Linde; APD — Air Products; SHW — Sherwin-Williams; FCX — Freeport-McMoRan; NEE — NextEra Energy; DUK — Duke Energy; SO — Southern Company |
 
 ---
 
@@ -102,7 +102,7 @@ flowchart TD
 2. Create a virtual environment and install dependencies:
    ```bash
    python -m venv venv
-   source venv/bin/activate        # On Windows: venv\Scripts\activate
+   source venv/bin/activate        # On Windows: venv\\Scripts\\activate
    pip install -r requirements.txt
    ```
 
