@@ -1,0 +1,11 @@
+# Entornos virtuales y caché de Python
+venv/
+_pycache_/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos descargados y modelos pesados generados en ejecución
+*.parquet
+*.json
+*.html
+output/
