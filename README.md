@@ -84,6 +84,17 @@ flowchart TD
 
 ---
 
+## Thesis Poster
+
+The results poster is available at the project root: [`poster_v1.pdf`](poster_v1.pdf). Its content is written in [`docs/results.md`](docs/results.md) and the PDF is regenerated (figures included) from the notebook outputs with:
+
+```bash
+pip install -r docs/requirements.txt   # requires Google Chrome
+python docs/build_poster.py
+```
+
+---
+
 ## Execution Instructions
 
 ### Option A: Run on Google Colab (Recommended)
