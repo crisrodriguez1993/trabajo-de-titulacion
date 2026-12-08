@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Retorno total fuera de muestra (\%) del corte único 80/20 (feb.\ 2025--nov.\ 2026; VOO: +27.61\%). ``Piso'' es la regla del notebook; ``trayectoria'' es el stop-loss con cierres diarios. Las columnas de 10 semillas muestran media $\pm$ desviación estándar y rango. La última columna cuenta semillas (de 10) que superan a VOO con piso/trayectoria.}
+\label{tab:semillas}
+\begin{tabular}{lccccccccc}
+\hline
+Universo & Notebook & \multicolumn{2}{c}{Reproducción (semilla 42)} & \multicolumn{2}{c}{Piso, 10 semillas} & \multicolumn{2}{c}{Trayectoria, 10 semillas} & Semillas$>$VOO \\
+ & (piso) & Piso & Trayectoria & Media $\pm$ DE & Rango & Media $\pm$ DE & Rango & (piso/tray.) \\ \hline
+Con Tech (100) & +37.8 & +49.4 & $-$16.9 & +65.5 $\pm$ 21.9 & [30.5, 94.3] & $-$9.6 $\pm$ 16.3 & [$-$41.7, 11.7] & 10/0 \\
+Sin Tech (75) & +77.4 & +21.4 & +2.9 & +42.6 $\pm$ 16.8 & [16.7, 75.1] & +22.9 $\pm$ 14.1 & [$-$2.1, 49.3] & 9/3 \\
+\hline
+\end{tabular}
+\end{table*}
