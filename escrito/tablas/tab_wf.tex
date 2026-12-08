@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption{Desempeño walk-forward (4 ene.\ 2021 -- 10 nov.\ 2026, 211 rebalanceos, \$10{,}000 iniciales) con stop-loss de trayectoria diaria, comisión de 0.10\,\% por lado y liquidez estacionada en VOO. Sharpe con tasa libre de riesgo de 4\,\% anual.}
+\label{tab:wf}
+\begin{tabular}{lccccccc}
+\hline
+Estrategia & Retorno (\%) & CAGR (\%) & Sharpe & Máx.\ DD (\%) & Invertido (\%) & Operaciones & Aciertos (\%) \\ \hline
+\multicolumn{8}{l}{\textit{Universo: Con Tech (100)}} \\
+Dual & +44.0 & +6.4 & 0.24 & $-$58.4 & 55.0 & 254 & 55.5 \\
+Classifier solo & +59.3 & +8.3 & 0.29 & $-$56.5 & 55.9 & 259 & 55.2 \\
+Regressor solo & $-$18.5 & $-$3.4 & $-$0.14 & $-$45.4 & 98.6 & 1\,040 & 46.7 \\
+Momentum Top-5 (EMA 10/50) & +40.6 & +6.0 & 0.19 & $-$30.0 & 98.6 & 1\,040 & 50.7 \\
+Equal-weight universo & +35.5 & +5.3 & 0.15 & $-$20.1 & 98.6 & 20\,800 & 51.0 \\
+\multicolumn{8}{l}{\textit{Universo: Sin Tech (75)}} \\
+Dual & +109.9 & +13.5 & 0.50 & $-$24.2 & 48.3 & 246 & 58.1 \\
+Classifier solo & +92.3 & +11.8 & 0.43 & $-$25.5 & 48.8 & 249 & 56.6 \\
+Regressor solo & +256.5 & +24.2 & 0.93 & $-$18.9 & 98.6 & 1\,035 & 52.5 \\
+Momentum Top-5 (EMA 10/50) & +7.3 & +1.2 & $-$0.06 & $-$26.5 & 98.6 & 1\,040 & 50.4 \\
+Equal-weight universo & +38.0 & +5.7 & 0.18 & $-$15.4 & 98.6 & 15\,600 & 51.5 \\
+\hline
+VOO (buy \& hold) & +110.3 & +13.5 & 0.64 & $-$22.5 & 100 & -- & -- \\
+\hline
+\end{tabular}
+\end{table*}

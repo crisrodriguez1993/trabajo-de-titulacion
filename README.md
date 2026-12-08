@@ -19,7 +19,7 @@ The notebook downloads 100 S&P 500 companies. Their ticker symbols and the secto
 
 ---
 
-## Pipeline Architecture (4 Zones)
+## Pipeline Architecture (5 Zones)
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
     subgraph Z2 [Zone 2: Stationary Feature Engineering]
         A2 --> B1[14 Scale-Free<br/>Technical Indicators]
         A2 --> B2[2 Exogenous ^VIX Factors<br/>ret_log_vix & vix_dist_sma20]
-        B1 & B2 --> B3[Consolidated Matrix ~218,900 obs.<br/>+ Dual Targets 7d & 21d]
+        B1 & B2 --> B3[Consolidated Matrix ~221,900 obs.<br/>+ Dual Targets 7d & 21d]
     end
 
     subgraph Z3 [Zone 3: Anti-Leakage Dual XGBoost Training]
@@ -45,6 +45,12 @@ flowchart TD
         C4 --> D1[Cross-Sectional Top-K Ranking<br/>Score = Prob × Alpha_pred]
       D1 --> D2[Risk Management<br/>-5% Stop-Loss, VIX <= 32, Commissions]
         D2 --> D3[Out-of-Sample Comparison<br/>With Tech vs. Non-Tech vs. VOO]
+    end
+
+    subgraph Z5 [Zone 5: Walk-Forward Robustness Validation]
+        D3 --> E1[24 Quarterly Walk-Forward Windows<br/>Expanding Train + Embargo]
+        E1 --> E2[Path-Dependent Stop-Loss<br/>+ Baselines]
+        E2 --> E3[Significance Tests<br/>IC, Bootstrap, Alpha, Monte Carlo]
     end
 
 ```
@@ -73,20 +79,45 @@ flowchart TD
    * Enforces per-trade maximum loss limits (Stop-Loss = -5.0%), macro panic regime filtering (VIX <= 32), transaction costs (0.10% per side), and efficient idle-cash allocation.
    * Empirically contrasts the performance of the *Full Universe (100 stocks)* against the *Traditional Non-Tech Universe (75 stocks)* and the *VOO* benchmark.
 
+5. *Zone 5 — Walk-Forward Robustness Validation (5A – 5E):*
+   * Expanding-window walk-forward retraining (24 quarterly out-of-sample windows, 211 non-overlapping rebalances, Jan 2021 – Nov 2026) with the same anti-leakage embargo.
+   * A path-dependent stop-loss (exit at the first daily close with a loss of at least 5%) compared with the Zone 4 end-of-period floor, plus baselines (classifier-only, regressor-only, momentum, equal-weight, `VOO`).
+   * Significance tests: information coefficient, block bootstrap of the active return, alpha regression, and a Monte Carlo test against random stock selection with the same timing.
+   * Sensitivity to the probability threshold, the calendar year, a percentile-rank feature variant, and the XGBoost random seed.
+
 ---
 
-## Key Experimental Results (Out-of-Sample 2025–2026)
+## Key Experimental Results
 
-| Strategy / Universe | Ending Capital ($10k init.) | Total Return (%) | Annual CAGR (%) | Sharpe Ratio | Max Drawdown (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| *Dual Model NON-TECH (75 stocks)* | *$17,740.79* | *+77.41%* | *+38.78%* | *1.97* | *-5.75%* |
-| *Dual Model WITH TECH (100 stocks)* | $13,780.59 | +37.81% | +20.12% | 0.76 | -12.38% |
+### Initial experiment: single split (Zone 4, Feb 2025 – Nov 2026)
+
+> **These figures are not robust.** The same code produced very different results on two executions (different data download and environment), and they depend on the stop-loss implementation and on the XGBoost seed. Zone 5 explains why.
+
+| Strategy / Universe | Original run (Colab): Return / Sharpe | Local re-run: Return / Sharpe |
+| :--- | :---: | :---: |
+| Dual Model WITH TECH (100 stocks) | +37.81% / 0.76 | +49.37% / 0.94 |
+| Dual Model NON-TECH (75 stocks) | +77.41% / 1.97 | +21.39% / 0.54 |
+| Passive VOO benchmark | +27.61% / 0.82 | +27.61% / 0.82 |
+
+### Walk-forward validation (Zone 5, Jan 2021 – Nov 2026, 211 rebalances)
+
+`VOO` returned **+110.3%** (Sharpe 0.64) over the same period. Stop-loss with daily price path, idle capital parked in `VOO`:
+
+| Finding | Result |
+| :--- | :--- |
+| Predictive power | ROC-AUC ≈ 0.50 and information coefficient ≈ 0.02 |
+| Dual strategy return | +44.0% (with Tech) and +109.9% (without Tech) vs. +110.3% for `VOO` |
+| Annual alpha vs. `VOO` | Not distinguishable from zero (p = 0.89 and p = 0.85) |
+| Dual selection vs. random (Monte Carlo) | p = 0.40 and p = 0.18 — no evidence of selection skill |
+| Effect of the Zone 4 stop-loss floor | The same strategies show +460% and +449%; the floor behaves like a free put option |
+| Single-split sensitivity to the seed | With Tech: -41.7% to +11.7% (path stop); no-Tech: -2.1% to +49.3% (10 seeds) |
+| Exploratory finding | Regressor-only on the no-Tech universe: +256.5%, Monte Carlo p < 0.001, but its active return vs. `VOO` is not significant (p = 0.14) and needs out-of-sample confirmation |
 
 ---
 
 ## Thesis Poster
 
-The results poster is available at the project root: [`poster_v1.pdf`](poster_v1.pdf). Its content is written in [`docs/results.md`](docs/results.md) and the PDF is regenerated (figures included) from the notebook outputs with:
+The results poster is available at the project root: [`poster_v1.pdf`](poster_v1.pdf). **It reflects the initial single-split experiment and predates the Zone 5 validation; it is pending an update.** Its content is written in [`docs/results.md`](docs/results.md) and the PDF is regenerated (figures included) from the notebook outputs with:
 
 ```bash
 pip install -r docs/requirements.txt   # requires Google Chrome
@@ -97,35 +128,51 @@ python docs/build_poster.py
 
 ## Execution Instructions
 
-### Option A: Run on Google Colab (Recommended)
-1. Download notebooks/Pipeline_Seleccion_Portafolio_XGBoost.ipynb from this repository.
-2. Open the notebook in [Google Colab](https://colab.research.google.com/).
-3. Mount your Google Drive in *Cell 1A* (the notebook automatically creates the directory structure for cached datasets, charts, and trained models).
-4. Run all cells sequentially from *Zone 1* through *Zone 4* (Runtime -> Run all).
+The whole study, including the walk-forward validation, is in `notebooks/quantitative-alpha-sp500-xgboost.ipynb`. *Cell 1A* detects the environment: in Google Colab it uses Google Drive, and anywhere else it stores data, models, and charts in an `output/` folder at the project root.
+
+> **Data vintage.** Yahoo Finance can revise adjusted prices between downloads, and the results change when that happens. Cached files in the data folders are reused; delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
+
+### Option A: Run on Google Colab
+1. Open `notebooks/quantitative-alpha-sp500-xgboost.ipynb` in [Google Colab](https://colab.research.google.com/).
+2. Run all cells sequentially from *Zone 1* through *Zone 5* (Runtime -> Run all). Authorize Google Drive access when *Cell 1A* asks for it; the notebook creates the directory structure for cached datasets, charts, and trained models.
 
 ### Option B: Local Execution (Python 3.10+)
 1. Clone this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/quantitative-alpha-sp500-xgboost.git
-   cd quantitative-alpha-sp500-xgboost
+   git clone https://github.com/crisrodriguez1993/trabajo-de-titulacion.git
+   cd trabajo-de-titulacion
    ```
 
 2. Create a virtual environment and install dependencies:
    ```bash
    python -m venv venv
-   source venv/bin/activate        # On Windows: venv\\Scripts\\activate
-   pip install -r requirements.txt
+   source venv/bin/activate        # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt jupyter
    ```
 
-3. Open Jupyter Notebook or VS Code, set BASE_DIR in *Cell 1A* to a local folder (e.g., ./output), and run the cells in order.
+3. Open the notebook in VS Code or Jupyter and run the cells in order, or run it headless:
+   ```bash
+   jupyter nbconvert --to notebook --execute --inplace notebooks/quantitative-alpha-sp500-xgboost.ipynb
+   ```
+   A full run takes roughly 15–20 minutes (data download, model training, and the Zone 5 simulations).
+
+### Thesis document
+After running the notebook, the tables and figures of the written thesis are generated from the Zone 5 CSV files:
+```bash
+python escrito/make_tables_tex.py
+python escrito/make_figures.py
+```
+The LaTeX source is [`escrito/trabajo_titulacion.tex`](escrito/trabajo_titulacion.tex) (USFQ / IEEEtran format) and its compiled PDF is next to it.
 
 ---
 
 ## Key Configurable Parameters
 
-In *Cells 3A* and *4A*, operational hyperparameters can be customized without altering the core pipeline logic:
+In *Cells 3A*, *4A*, and *5A*, operational parameters can be customized without altering the core pipeline logic:
 * HORIZONTE_DIAS: Prediction and rebalancing window (7 days tactical or 21 days monthly).
 * UMBRAL_PRECISION: Minimum probability threshold required from the classifier (0.55 – 0.60).
 * MODO_UNIVERSO: Dynamic universe filter ('TODOS', 'SIN_TECH', 'SOLO_TECH', 'SECTORES', or 'TICKERS').
 * TOP_K_ACCIONES: Maximum number of concurrent holdings in the portfolio (default 5).
 * STOP_LOSS_PCT / FILTRO_VIX_MAX: Per-trade downside protection and macroeconomic volatility regime limits.
+* INICIO_TEST_WF / VENTANA_TEST_DIAS (*Cell 5A*): First out-of-sample date and sessions per walk-forward window (default 2021-01-01 and 63).
+* SIMULACIONES_MC / SEMILLAS_SENSIBILIDAD (*Cell 5A*): Monte Carlo portfolios (default 2,000) and seeds for the single-split sensitivity (default 10).

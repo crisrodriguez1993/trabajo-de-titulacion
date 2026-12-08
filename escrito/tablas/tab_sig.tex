@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Pruebas de significancia de la estrategia dual frente a VOO (liquidez en VOO). Retorno activo anualizado con IC al 95\,\% por bootstrap por bloques (bloque de 4 periodos, 5{,}000 réplicas) y prueba $t$; alpha y beta de la regresión del exceso de retorno sobre el de VOO; Monte Carlo: 2{,}000 portafolios con selección aleatoria, igual momento de entrada y número de posiciones. Las filas ``Piso'' reproducen la regla optimista del notebook.}
+\label{tab:sig}
+\begin{tabular}{lccccccccc}
+\hline
+Stop / universo & Activo anual (\%) & IC 95\,\% & $p$ (activo) & Alpha (\%) & $t_\alpha$ & Beta & Aleat.\ mediana (\%) & $p$ ret. & $p$ Sharpe \\ \hline
+Trayectoria / Con Tech & $-$1.7 & [$-$25.5, +22.8] & 0.89 & $-$4.7 & $-$0.40 & 1.30 & 30.2 & 0.40 & 0.36 \\
+Trayectoria / Sin Tech & +1.2 & [$-$10.1, +12.5] & 0.85 & +1.1 & 0.18 & 1.00 & 58.7 & 0.18 & 0.22 \\
+\hline
+Piso / Con Tech & +19.8 & [+0.7, +40.4] & 0.05 & +17.9 & 1.80 & 1.19 & 124.5 & $<$0.01 & 0.05 \\
+Piso / Sin Tech & +17.2 & [+5.6, +29.6] & $<$0.01 & +18.0 & 3.04 & 0.92 & 128.3 & $<$0.01 & $<$0.01 \\
+\hline
+\end{tabular}
+\end{table*}

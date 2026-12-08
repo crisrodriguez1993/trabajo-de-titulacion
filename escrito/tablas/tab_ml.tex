@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\caption{Capacidad predictiva walk-forward (24 ventanas trimestrales, 2021--2026). IC: correlación de Spearman entre alpha predicho y realizado en cada rebalanceo (estadístico $t$ entre paréntesis). La precisión es el promedio por ventana de la señal dual.}
+\label{tab:ml}
+\begin{tabular}{lcccccc}
+\hline
+Universo & Tasa base (\%) & AUC medio & Rango AUC & Ventanas AUC$>$0.5 & IC ($t$) & Prec.\ señal (\%) \\ \hline
+Con Tech (100) & 49.6 & 0.502 & [0.458, 0.554] & 15/24 & 0.016 (1.23) & 52.9 \\
+Sin Tech (75) & 49.7 & 0.504 & [0.447, 0.555] & 12/24 & 0.025 (1.85) & 49.9 \\
+\hline
+\end{tabular}
+\end{table*}

@@ -1,0 +1,537 @@
+% Trabajo de titulación - formato USFQ / IEEEtran
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[journal]{IEEEtran}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb, graphicx}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+
+\usepackage{ragged2e} % Para el entorno justify
+
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{3} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\scriptsize\thepage}
+
+\graphicspath{{figures/}{../docs/figures/}}
+
+\newenvironment{customfontsize}{
+    \fontsize{12}{14}\selectfont
+}{}
+
+\author{}
+\date{}
+
+\begin{document}
+\onecolumn
+\thispagestyle{empty} % Eliminar numeración en la primera página
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont UNIVERSIDAD SAN FRANCISCO DE QUITO USFQ}\\
+\vspace{40pt}
+\textbf{\fontsize{14}{16}\selectfont Colegio de Posgrados}\\
+\vspace{90pt}
+\textbf{\fontsize{14}{16}\selectfont Selección cuantitativa de acciones del S\&P 500 mediante una arquitectura dual XGBoost: evaluación walk-forward frente al benchmark VOO}\\
+\vspace{60pt}
+\textbf{\fontsize{14}{16}\selectfont Proyecto de Titulación}\\
+\vspace{90pt}
+\textbf{\fontsize{18}{20}\selectfont Cristian Rodríguez}\\
+\vspace{70pt}
+\textbf{\fontsize{16}{18}\selectfont Alejandro Proaño}\\
+\vspace{15pt}
+\textbf{\fontsize{16}{18}\selectfont Director de Trabajo de Titulación}\\
+\vspace{90pt}
+\fontsize{12}{14}\selectfont Trabajo de titulación de posgrado presentado como requisito para la obtención del título de Magíster en Inteligencia Artificial
+\vspace{40pt}
+\end{center}
+
+\begin{center}
+\fontsize{12}{14}\selectfont Quito, diciembre de 2026
+\end{center}
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{18}{16}\selectfont UNIVERSIDAD SAN FRANCISCO DE QUITO USFQ}\\
+\vspace{10pt}
+\textbf{\fontsize{18}{16}\selectfont COLEGIO DE POSGRADOS}\\
+\vspace{20pt}
+\textbf{\fontsize{14}{16}\selectfont HOJA DE APROBACIÓN DE TRABAJO DE TITULACIÓN}\\
+\vspace{10pt}
+\textbf{\fontsize{14}{16}\selectfont Selección cuantitativa de acciones del S\&P 500 mediante una arquitectura dual XGBoost: evaluación walk-forward frente al benchmark VOO}\\
+\vspace{10pt}
+\textbf{\fontsize{14}{16}\selectfont Cristian Rodríguez}
+\end{center}
+\vspace{20pt}
+
+\begin{customfontsize}
+Nombre del Director del Programa:\hspace{3cm}Felipe Grijalva\\
+Título académico:\hspace{6.2cm}Ph.D. en Ingeniería Eléctrica\\
+Director del programa de:\hspace{4.7cm}Inteligencia Artificial
+\vspace{30pt}
+\\Nombre del Decano del colegio Académico:\hspace{1.6cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\ 
+Título académico:\hspace{6.2cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
+Decano del Colegio:\hspace{5.8cm}Ciencias e Ingenierías
+\vspace{30pt}
+\\Nombre del Decano del Colegio de Posgrados:\hspace{1cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
+Título académico:\hspace{6.1cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{customfontsize}
+
+\begin{center}
+\vspace{350pt}
+\textbf{\fontsize{14}{16}\selectfont Quito, diciembre 2026}
+\end{center}
+
+\newpage
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont © DERECHOS DE AUTOR}\\
+\vspace{10pt}
+\end{center}
+
+\fontsize{12}{14}\selectfont
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+
+Por medio del presente documento certifico que he leído todas las Políticas y Manuales de la Universidad San Francisco de Quito USFQ, incluyendo la Política de Propiedad Intelectual USFQ, y estoy de acuerdo con su contenido, por lo que los derechos de propiedad intelectual del presente trabajo quedan sujetos a lo dispuesto en esas Políticas.
+
+Asimismo, autorizo a la USFQ para que realice la digitalización y publicación de este trabajo en el repositorio virtual, de conformidad a lo dispuesto en la Ley Orgánica de Educación Superior del Ecuador.
+}
+
+\begin{customfontsize}
+\vspace{30pt}
+
+Nombre del estudiante:\hspace{4cm}Cristian Rodríguez\\
+\vspace{30pt}
+
+Código de estudiante:\hspace{4.2cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
+\vspace{30pt}
+
+C.I.:\hspace{7.3cm}\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
+\vspace{30pt}
+
+Lugar y fecha:\hspace{5.4cm}Quito, \_\_\_ de diciembre de 2026.
+
+\end{customfontsize}
+
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont ACLARACIÓN PARA PUBLICACIÓN}\\
+\end{center}
+\vspace{10pt}
+
+\fontsize{12}{14}\selectfont \textbf{Nota:} El presente trabajo, en su totalidad o cualquiera de sus partes, no debe ser considerado como una publicación, incluso a pesar de estar disponible sin restricciones a través de un repositorio institucional. Esta declaración se alinea con las prácticas y recomendaciones presentadas por el Committee on Publication Ethics COPE descritas por Barbour et al. (2017) Discussion document on best practice for issues around theses publishing, disponible en \url{http://bit.ly/COPETheses}.
+\vspace{10pt}
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont UNPUBLISHED DOCUMENT}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont \textbf{Note:} The following graduation project is available through Universidad San Francisco de Quito USFQ institutional repository. Nonetheless, this project -- in whole or in part -- should not be considered a publication. This statement follows the recommendations presented by the Committee on Publication Ethics COPE described by Barbour et al. (2017) Discussion document on best practice for issues around theses publishing available on \url{http://bit.ly/COPETheses}.
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont AGRADECIMIENTOS}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont 
+
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+
+Agradezco a Alejandro Proaño, director de este trabajo, por su guía y sus observaciones durante el desarrollo del proyecto, y a la Universidad San Francisco de Quito USFQ por la formación recibida en el programa de maestría. Agradezco también a mi familia por su apoyo constante.
+
+}
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont RESUMEN}\\
+\vspace{10pt}
+\end{center}
+\fontsize{12}{14}\selectfont 
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+Este trabajo evalúa si un sistema de aprendizaje supervisado puede seleccionar acciones del S\&P 500 que superen al ETF pasivo VOO. Se construye una arquitectura dual de XGBoost, con un clasificador de la probabilidad de alpha positivo y un regresor del alpha esperado, alimentada por 16 variables estacionarias que incluyen el índice de volatilidad VIX. El universo comprende 100 acciones entre 2018 y 2026, con partición cronológica y embargo anti-fuga. Un primer experimento con un único corte 80/20 reportó retornos de +37.8\,\% (100 acciones) y +77.4\,\% (75 acciones sin tecnología) frente a +27.6\,\% de VOO. La auditoría de robustez mostró que esas cifras no son fiables: dependen de un stop-loss implementado como piso sobre el retorno final del periodo, que equivale a una opción gratuita; la re-ejecución del mismo código con una nueva descarga de datos dio +49.4\,\% y +21.4\,\%; y variar solo la semilla del modelo mueve el retorno sin tecnología entre +16.7\,\% y +75.1\,\%. Se implementó una validación walk-forward con 24 ventanas trimestrales (2021--2026, 211 rebalanceos), un stop-loss con trayectoria diaria, baselines y pruebas de significancia (coeficiente de información, bootstrap por bloques, regresión de alpha y simulación Monte Carlo). El ROC-AUC es 0.50. La estrategia dual no supera a VOO (+44.0\,\% con tecnología y +109.9\,\% sin tecnología frente a +110.3\,\%), su alpha anual no se distingue de cero ($p=0.89$ y $p=0.85$) y su selección no supera a una aleatoria con el mismo momento de entrada ($p=0.40$ y $p=0.18$). Como hallazgo exploratorio, el regresor solo en el universo sin tecnología supera a la selección aleatoria ($p<0.001$) y rinde +256.5\,\%, pero su ventaja sobre VOO no es significativa al 5\,\% ($p=0.14$) y requiere confirmación fuera de muestra. Se documenta un protocolo reproducible, integrado en el cuaderno, para evaluar estrategias de aprendizaje automático en finanzas.\\
+}
+\vspace{10pt}
+\begin{center}  
+\textbf{\fontsize{12}{14}\selectfont Palabras clave:} aprendizaje automático, XGBoost, selección de portafolios, alpha, S\&P 500, validación walk-forward, sobreajuste de backtest, VIX, benchmark pasivo, significancia estadística.
+\end{center}
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont ABSTRACT}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont 
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+This work assesses whether a supervised learning system can select S\&P 500 stocks that outperform the passive ETF VOO. A dual XGBoost architecture is built, with a classifier for the probability of positive alpha and a regressor for expected alpha, fed by 16 stationary features that include the VIX volatility index. The universe comprises 100 stocks between 2018 and 2026, with a chronological split and an anti-leakage embargo. A first experiment with a single 80/20 split reported returns of +37.8\,\% (100 stocks) and +77.4\,\% (75 non-technology stocks) versus +27.6\,\% for VOO. A robustness audit showed that these figures are unreliable: they depend on a stop-loss implemented as a floor on the end-of-period return, which is equivalent to a free option; re-running the same code with a new data download gave +49.4\,\% and +21.4\,\%; and changing only the model seed moves the non-technology return between +16.7\,\% and +75.1\,\%. A walk-forward validation was implemented with 24 quarterly windows (2021--2026, 211 rebalances), a stop-loss based on the daily price path, baselines, and significance tests (information coefficient, block bootstrap, alpha regression, and Monte Carlo simulation). The ROC-AUC is 0.50. The dual strategy does not outperform VOO (+44.0\,\% with technology and +109.9\,\% without technology versus +110.3\,\%), its annual alpha is indistinguishable from zero ($p=0.89$ and $p=0.85$), and its stock selection does not beat random selection with the same entry timing ($p=0.40$ and $p=0.18$). As an exploratory finding, the regressor alone on the non-technology universe beats random selection ($p<0.001$) and returns +256.5\,\%, but its advantage over VOO is not significant at 5\,\% ($p=0.14$) and requires out-of-sample confirmation. A reproducible protocol, integrated in the notebook, is documented for evaluating machine learning strategies in finance.\\
+}
+\vspace{10pt}
+\begin{center}
+\textbf{\fontsize{12}{14}\selectfont Key words:} machine learning, XGBoost, portfolio selection, alpha, S\&P 500, walk-forward validation, backtest overfitting, VIX, passive benchmark, statistical significance.
+\end{center}
+
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont TABLA DE CONTENIDO}
+\end{center}
+
+\renewcommand{\contentsname}{}
+\begin{customfontsize}
+    \tableofcontents
+\end{customfontsize}
+
+
+\newpage
+
+\begin{center}
+    \textbf{\fontsize{14}{16}\selectfont ÍNDICE DE TABLAS}
+\end{center}
+
+\renewcommand{\listtablename}{} % Remove "List of Tables" title
+
+\begin{customfontsize}
+    \listoftables
+\end{customfontsize}
+
+
+\newpage
+\begin{center}
+    \textbf{\fontsize{14}{16}\selectfont ÍNDICE DE FIGURAS}
+\end{center}
+
+\renewcommand{\listfigurename}{} % Remove "List of Tables" title
+
+
+\begin{customfontsize}
+    \listoffigures
+\end{customfontsize}
+
+\newpage
+\twocolumn
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\title{Selección cuantitativa de acciones del S\&P 500 mediante una arquitectura dual XGBoost: evaluación walk-forward frente al benchmark VOO}
+
+\author{Cristian~Rodríguez
+        y~Alejandro~Proaño% <-this % stops a space
+\thanks{C. Rodríguez es estudiante del programa de Maestría en Inteligencia Artificial, Colegio de Posgrados, Universidad San Francisco de Quito USFQ. A. Proaño dirige este trabajo de titulación.}% <-this % stops a space
+}
+
+\fontsize{10}{12}\selectfont
+\maketitle
+
+\begin{abstract}
+Se evalúa si una arquitectura dual de XGBoost (clasificador de probabilidad de alpha positivo y regresor de alpha esperado) puede seleccionar acciones del S\&P 500 que superen al ETF VOO. Un experimento inicial de corte único mostró retornos atractivos, pero una auditoría de robustez reveló que dependían de un stop-loss implementado como piso sobre el retorno final, de la semilla aleatoria, de la descarga de datos y de un modelo con ROC-AUC cercano a 0.50. Con validación walk-forward (211 rebalanceos, 2021--2026), un stop-loss con trayectoria diaria, baselines y pruebas de significancia, la estrategia dual no supera a VOO (+44.0\,\% y +109.9\,\% frente a +110.3\,\%) y su alpha anual no difiere de cero ($p=0.89$ y $p=0.85$). Un regresor solo sin tecnología supera a la selección aleatoria, hallazgo exploratorio que requiere confirmación fuera de muestra. Se documenta un protocolo reproducible de evaluación.
+\end{abstract}
+
+\begin{IEEEkeywords}
+aprendizaje automático, XGBoost, selección de portafolios, alpha, S\&P 500, validación walk-forward, sobreajuste de backtest.
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introducción}
+\IEEEPARstart{S}{uperar} de forma sostenida a un índice de mercado es uno de los problemas más estudiados y más difíciles de las finanzas cuantitativas. La hipótesis de eficiencia de mercado sostiene que los precios incorporan la información disponible y que, por tanto, no debería existir un exceso de retorno sistemático ajustado por riesgo \cite{fama1970efficient}. Los fondos indexados que replican al S\&P 500, como el ETF VOO, se han convertido en el referente pasivo contra el cual se mide cualquier estrategia activa.
+
+Los avances recientes en aprendizaje automático han renovado el interés por la predicción de retornos: los modelos de árboles y redes neuronales capturan relaciones no lineales entre variables que los modelos lineales ignoran \cite{gu2020empirical,krauss2017deep}. Al mismo tiempo, la literatura advierte que el sobreajuste de backtest, la fuga de información y la prueba de múltiples estrategias producen con facilidad resultados que no se sostienen fuera de muestra \cite{bailey2014pseudo,lopezdeprado2018advances,harvey2016cross}.
+
+Este trabajo parte de un sistema de selección de acciones construido en un cuaderno de Python en cuatro zonas: ingesta de datos, ingeniería de variables, entrenamiento dual con XGBoost y simulación de portafolio. El experimento inicial, con un único corte cronológico 80/20, sugirió que el sistema superaba a VOO. La pregunta central cambió entonces de \emph{¿puede el modelo ganarle al mercado?} a \emph{¿esa ventaja resiste una evaluación rigurosa?}
+
+\subsection{Objetivos}
+\textbf{Objetivo general.} Evaluar de forma rigurosa si una arquitectura dual de XGBoost permite construir portafolios de acciones del S\&P 500 con alpha positivo y estadísticamente distinguible de cero frente a VOO.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}
+  \item Construir un pipeline reproducible de variables estacionarias, objetivos duales y entrenamiento con control de fuga de información.
+  \item Auditar la robustez del experimento de corte único frente a las reglas de simulación y a la aleatoriedad del modelo.
+  \item Implementar una validación walk-forward con reentrenamiento periódico, baselines y pruebas de significancia.
+  \item Determinar si el alpha observado es distinguible del azar.
+\end{enumerate}
+
+\subsection{Hipótesis}
+La hipótesis nula $H_0$ afirma que el alpha anual de la estrategia frente a VOO es igual a cero y que su selección de acciones no supera a una selección aleatoria con el mismo momento de entrada. La alternativa $H_1$ afirma que el alpha es positivo.
+
+\subsection{Contribuciones}
+(i) Un pipeline dual de XGBoost con 16 variables estacionarias; (ii) la identificación de que el stop-loss como piso sobre el retorno final introduce un sesgo optimista que explica los resultados iniciales; (iii) la cuantificación de la sensibilidad a la semilla; (iv) un protocolo walk-forward con baselines y pruebas de significancia; y (v) un hallazgo exploratorio sobre el regresor en el universo sin tecnología, con sus límites; y (vi) el código en el cuaderno, que permite reproducir todas las cifras de este documento.
+
+El resto del documento se organiza así: la Sección~II presenta el marco teórico; la Sección~III, la metodología; la Sección~IV, los resultados; la Sección~V, la discusión; y la Sección~VI, las conclusiones.
+
+\section{Marco teórico y trabajo relacionado}
+\subsection{Alpha y benchmark pasivo}
+Se define el alpha de una acción $i$ en el periodo $t$ como su exceso de retorno sobre el benchmark, $\alpha_{i,t}=r_{i,t}-r^{\mathrm{VOO}}_t$. A nivel de portafolio, el alpha de Jensen es el intercepto de la regresión del exceso de retorno del portafolio sobre el exceso de retorno del mercado \cite{jensen1968performance}; su pendiente es la beta. El ratio de Sharpe mide el retorno en exceso de la tasa libre de riesgo por unidad de volatilidad \cite{sharpe1994ratio}.
+
+\subsection{Gradient boosting y XGBoost}
+XGBoost implementa árboles de decisión con \emph{gradient boosting} regularizado y es eficiente con datos tabulares \cite{chen2016xgboost}. Se utiliza aquí tanto como clasificador (probabilidad de superar a VOO) como regresor (magnitud del exceso de retorno).
+
+\subsection{Aprendizaje automático en predicción de retornos}
+Gu et al.\ muestran que los métodos no lineales mejoran la predicción de retornos a escala de panel, con ganancias moderadas y concentradas en pocas señales \cite{gu2020empirical}. Krauss et al.\ evalúan modelos de árboles y redes sobre el S\&P 500 y reportan rendimientos que se deterioran con el tiempo \cite{krauss2017deep}. Welch y Goyal advierten que muchas señales con buen ajuste en muestra no mejoran la predicción fuera de muestra \cite{welch2008comprehensive}.
+
+\subsection{Validación en series financieras}
+La validación cruzada aleatoria viola la estructura temporal y filtra información del futuro. Se recomienda la evaluación con ventanas que respeten el orden cronológico \cite{bergmeir2012use} y la eliminación de observaciones cuyos objetivos se solapan con el periodo de prueba (\emph{purging} y \emph{embargo}) \cite{lopezdeprado2018advances}. Probar muchas configuraciones sobre el mismo historial aumenta la probabilidad de encontrar resultados espurios, por lo que se deben reportar todas las variantes evaluadas y su significancia \cite{bailey2014pseudo,bailey2014deflated,harvey2016cross}. Además, un universo formado por empresas que hoy son grandes e incluyen a las ganadoras del periodo introduce sesgo de supervivencia \cite{brown1995survival}.
+
+\subsection{VIX como factor de régimen}
+El índice VIX resume la volatilidad implícita del S\&P 500 y se interpreta como un indicador de aversión al riesgo \cite{whaley2000investor}. Se incluye como variable exógena y como filtro de entrada.
+
+\section{Metodología}
+\subsection{Datos y universo}
+Se emplean precios diarios ajustados (apertura, máximo, mínimo, cierre y volumen) de Yahoo Finance, del 2 de enero de 2018 al 26 de noviembre de 2026: 100 acciones del S\&P 500 repartidas en ocho grupos sectoriales (18 de tecnología, 7 de comunicación y 75 del resto), el ETF VOO y el índice \textasciicircum{}VIX, para un total de 228{,}279 registros. La Fig.~\ref{fig:sectores} muestra la evolución por sector con base 100; la tecnología multiplicó su valor 8.1 veces frente a 3.1 de VOO.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig2_sectores.png}
+    \caption{Evolución de los sectores del universo y de VOO (base 100 = 2 de enero de 2018).}
+    \label{fig:sectores}
+\end{figure}
+
+\subsection{Variables}
+Se calculan 14 indicadores técnicos estacionarios por acción (retornos logarítmicos rezagados, razón de medias móviles exponenciales, distancia a la media móvil, pendiente, RSI-14, MACD normalizado, \%B de Bollinger, NATR-14 y cambio logarítmico de volumen) y 2 factores del VIX (retorno logarítmico y distancia a su media de 20 días), para un total de 16 variables (Apéndice~A). Tras descartar el periodo de calentamiento, la matriz contiene 221{,}900 observaciones de 100 acciones.
+
+\subsection{Objetivos supervisados}
+Con horizonte $H=7$ sesiones bursátiles se define el retorno futuro logarítmico $r_{i,t}=\ln(P_{i,t+H}/P_{i,t})$, el alpha continuo y la etiqueta binaria:
+\begin{equation}
+\alpha_{i,t}=r_{i,t}-r^{\mathrm{VOO}}_{t},\qquad y_{i,t}=\mathbb{1}[\alpha_{i,t}>0].
+\end{equation}
+La proporción de etiquetas positivas es 49.69\,\%, es decir, la tarea está prácticamente balanceada.
+
+\subsection{Arquitectura dual y señal de compra}
+Un \texttt{XGBClassifier} estima $\hat p_{i,t}=P(y_{i,t}=1)$ y un \texttt{XGBRegressor} estima $\hat\alpha_{i,t}$. Ambos usan 300 árboles, profundidad 4, tasa de aprendizaje 0.03, \emph{subsample} y \emph{colsample} de 0.8, y regularización L1 = 1 y L2 = 2. La señal de compra exige consenso de ambos modelos:
+\begin{equation}
+s_{i,t}=\mathbb{1}[\hat p_{i,t}\ge\tau]\cdot\mathbb{1}[\hat\alpha_{i,t}>0],\qquad \tau=0.58,
+\end{equation}
+y los candidatos se ordenan por la puntuación $\hat p_{i,t}\,\hat\alpha_{i,t}$.
+
+\subsection{Simulación del portafolio}
+Cada $H$ sesiones (rebalanceos no solapados) se seleccionan hasta $K=5$ acciones con señal, con igual ponderación, siempre que el VIX no supere 32. Se descuenta una comisión $c=0.10$\,\% por lado. Cuando no hay señal, el capital permanece en efectivo (\emph{CASH}) o se estaciona en VOO (\emph{VOO}). Se comparan dos reglas de stop-loss de $-5$\,\%:
+\begin{align}
+R^{\mathrm{piso}}_{i,t}&=\max\!\big(e^{r_{i,t}}-1,\,-0.05\big)-2c,\\
+R^{\mathrm{tray}}_{i,t}&=\Big(\tfrac{P_{i,t+k^\ast}}{P_{i,t}}-1\Big)-2c,
+\end{align}
+donde $k^\ast$ es la primera sesión con pérdida acumulada de al menos 5\,\% (o $H$ si nunca ocurre). La regla del piso fue la empleada en el cuaderno original. La regla de trayectoria es la que realmente se puede ejecutar: sale en el primer cierre diario que viola el límite, y por tanto también pierde las recuperaciones posteriores.
+
+\subsection{Protocolos de validación}
+\textbf{Corte único.} Partición cronológica 80/20 sobre las fechas únicas, con un embargo de $H$ sesiones: entrenamiento del 30 de enero de 2018 al 3 de febrero de 2025 (176{,}300 filas) y prueba del 12 de febrero de 2025 al 16 de noviembre de 2026 (44{,}300 filas).
+
+\textbf{Walk-forward.} Ventana expansiva: se reentrena cada 63 sesiones (un trimestre) con todos los datos disponibles hasta $H+1$ sesiones antes del inicio de la ventana de prueba, de modo que ningún objetivo del entrenamiento use precios de la ventana evaluada. La primera ventana de prueba empieza el 4 de enero de 2021 (73{,}000 filas de entrenamiento) y la última termina el 25 de noviembre de 2026 (217{,}900 filas), con 24 ventanas y 211 rebalanceos. Se evalúan dos universos: con tecnología (100 acciones) y sin tecnología ni comunicación (75).
+
+\subsection{Baselines y pruebas estadísticas}
+Se comparan: clasificador solo, regresor solo, momentum Top-5 por razón de medias móviles, portafolio igualmente ponderado del universo y VOO. Se realizan cuatro pruebas:
+\begin{enumerate}
+  \item \textbf{Coeficiente de información (IC):} correlación de Spearman entre $\hat\alpha$ y $\alpha$ en cada rebalanceo, con prueba $t$ sobre las fechas.
+  \item \textbf{Retorno activo:} diferencia por periodo con VOO, con intervalo de confianza por bootstrap por bloques \cite{kunsch1989jackknife} (bloques de 4, 5{,}000 réplicas) y prueba $t$.
+  \item \textbf{Regresión de alpha:} $R_p-r_f=a+b\,(R^{\mathrm{VOO}}-r_f)+\varepsilon$, con $r_f=4$\,\% anual.
+  \item \textbf{Monte Carlo:} 2{,}000 portafolios con selección aleatoria entre las acciones elegibles, con el mismo momento de entrada y el mismo número de posiciones que la estrategia. El $p$-valor es la fracción de simulaciones con retorno o Sharpe igual o mayor al observado. Esta prueba aísla la habilidad de selección.
+\end{enumerate}
+El Sharpe anualizado es $S=\bar e/\sigma_e\sqrt{252/H}$, con $e$ el exceso de retorno por periodo sobre $r_f$.
+
+\subsection{Reproducibilidad}
+El código está en el cuaderno del repositorio del proyecto (Apéndice~B). Las cifras de las tablas se generan automáticamente desde los archivos CSV que produce la Zona 5.
+
+\section{Resultados}
+\subsection{Experimento inicial de corte único}
+La Tabla~\ref{tab:notebook} resume el experimento de la Zona 4 del cuaderno. En su ejecución original (Google Colab) ambos portafolios duales superaban a VOO. Al re-ejecutar el cuaderno completo en un equipo local, con una nueva descarga de los mismos datos, el universo con tecnología sube a +49.37\,\% y el universo sin tecnología cae de +77.41\,\% a +21.39\,\%, por debajo de VOO. Las dos descargas locales de los mismos tickers y fechas difirieron en los precios ajustados hasta en US\$3.8 por cierre. La capacidad predictiva es débil en todos los casos (ROC-AUC de 0.507 a 0.510) y la precisión de la señal sin tecnología (45.19\,\% y 43.32\,\%) es inferior a la tasa base de 49.7\,\%. Un mismo código, con los mismos parámetros, produjo un resultado de +77.4\,\% y otro de +21.4\,\% al cambiar la descarga de datos y el entorno: eso motivó la auditoría siguiente.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Experimento inicial de corte único (12 feb.\ 2025 -- 16 nov.\ 2026, \$10{,}000 iniciales, stop con piso, liquidez en VOO): ejecución original en Colab y re-ejecución local del mismo cuaderno.}
+\label{tab:notebook}
+\begin{tabular}{lccccc}
+\hline
+ & \multicolumn{2}{c}{Colab original} & \multicolumn{2}{c}{Re-ejec.\ local} & AUC \\
+Estrategia & Ret.\ (\%) & Sharpe & Ret.\ (\%) & Sharpe & (orig./local) \\ \hline
+Dual con Tech (100) & +37.81 & 0.76 & +49.37 & 0.94 & 0.507/0.507 \\
+Dual sin Tech (75) & +77.41 & 1.97 & +21.39 & 0.54 & 0.509/0.510 \\
+VOO & +27.61 & 0.82 & +27.61 & 0.82 & -- \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Auditoría de robustez: stop-loss y semilla}
+Se repitió el corte original dentro del cuaderno (Zona 5) con la semilla 42 y con 10 semillas distintas de XGBoost, bajo las dos reglas de stop-loss (Tabla~\ref{tab:semillas}, Fig.~\ref{fig:semillas}). La reproducción con la semilla 42 coincide con la re-ejecución local de la Celda 4B (+49.4\,\% y +21.4\,\%).
+
+\input{tablas/tab_semillas}
+
+Con la regla del piso, el retorno con tecnología oscila entre +30.5\,\% y +94.3\,\% (media +65.5\,\%) y el retorno sin tecnología entre +16.7\,\% y +75.1\,\% (media +42.6\,\%) según la semilla; la cifra publicada originalmente con tecnología (+37.8\,\%) cae dentro de su rango y la de sin tecnología (+77.4\,\%) queda apenas por encima del máximo observado. Con la regla de trayectoria, el universo con tecnología pierde en promedio ($-$9.6\,\%) y en ninguna de las 10 semillas supera a VOO (+27.6\,\%), mientras que el universo sin tecnología supera a VOO en 3 de 10. Con el piso, en cambio, superan a VOO 10 de 10 y 9 de 10 semillas. Es decir, \emph{la conclusión frente a VOO cambia de signo según la regla de stop-loss, y el resultado depende más de la semilla y de los datos que del modelo}. El número de operaciones es pequeño (47 a 84 por experimento).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig_semillas.png}
+    \caption{Retorno del corte único 80/20 para 10 semillas de XGBoost y dos reglas de stop-loss. La estrella marca la cifra publicada en la ejecución original.}
+    \label{fig:semillas}
+\end{figure}
+
+\subsection{Walk-forward: capacidad predictiva}
+La Tabla~\ref{tab:ml} y la Fig.~\ref{fig:auc} muestran que el ROC-AUC medio es 0.502 y 0.504, con valores entre 0.447 y 0.555: en 9 de las 24 ventanas con tecnología y en 12 de las 24 sin tecnología el modelo discrimina peor que el azar. El IC medio es 0.016 ($t=1.23$) y 0.025 ($t=1.85$): una correlación casi nula entre el alpha predicho y el realizado. La precisión promedio de la señal dual (52.9\,\% y 49.9\,\%) supera a la tasa base por pocos puntos o no la supera, y varía mucho entre ventanas consecutivas (de 26.4\,\% a 69.4\,\% en la segunda y la tercera ventana con tecnología).
+
+\input{tablas/tab_ml}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{wf_auc_folds.png}
+    \caption{ROC-AUC por ventana trimestral walk-forward. La línea punteada marca el azar (0.5).}
+    \label{fig:auc}
+\end{figure}
+
+\subsection{Walk-forward: desempeño del portafolio}
+La Tabla~\ref{tab:wf} reporta el desempeño con el stop de trayectoria. Entre 2021 y 2026 VOO rindió +110.3\,\% (Sharpe 0.64, máxima caída $-$22.5\,\%). El portafolio dual con tecnología rindió +44.0\,\% con una caída máxima de $-$58.4\,\%, y el dual sin tecnología +109.9\,\% (Sharpe 0.50, caída $-$24.2\,\%): este último iguala a VOO en retorno, pero con peor Sharpe y mayor caída. Los baselines simples (momentum e igualmente ponderado) no superan a VOO.
+
+El regresor solo en el universo sin tecnología es la excepción: rinde +256.5\,\% (Sharpe 0.93, caída máxima $-$18.9\,\%), por encima de VOO, del dual y del portafolio igualmente ponderado del mismo universo (+38.0\,\%). Su retorno activo anualizado frente a VOO es +10.1\,\% (IC 95\,\% $[-1.3,+21.9]$, $p=0.14$) y su alpha +11.1\,\% ($t=1.62$, beta 0.90); supera a VOO en 5 de los 6 años calendario (Tabla~\ref{tab:anual}). Una ejecución previa con otra descarga de los mismos datos dio un resultado similar (+228\,\%). Esta variante se identificó después de ver los resultados de varias estrategias, por lo que se trata como hallazgo exploratorio (Secciones~IV-E y V-C).
+
+\input{tablas/tab_wf}
+
+Con liquidez en efectivo, el dual con tecnología llega a +61.1\,\% (Sharpe 0.29) y el dual sin tecnología a +83.4\,\% (Sharpe 0.42); en ambos casos queda por debajo de VOO. La Fig.~\ref{fig:equity} muestra las curvas de capital, incluida la que resulta de aplicar el piso del cuaderno, que sobreestima el retorno en un orden de magnitud (+459.8\,\% y +448.7\,\%).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.85\textwidth]{wf_equity.png}
+    \caption{Curvas de capital walk-forward. La línea roja delgada es la estrategia dual con la regla del piso del cuaderno, que es optimista; las demás usan el stop con trayectoria diaria.}
+    \label{fig:equity}
+\end{figure*}
+
+\subsection{Significancia estadística}
+La Tabla~\ref{tab:sig} contiene el núcleo del análisis para la estrategia dual. Con el stop realista, el retorno activo anualizado frente a VOO es $-$1.7\,\% (IC 95\,\% $[-25.5,+22.8]$, $p=0.89$) con tecnología y +1.2\,\% ($[-10.1,+12.5]$, $p=0.85$) sin tecnología. El alpha de la regresión es $-$4.7\,\% ($t=-0.40$) y +1.2\,\% ($t=0.18$); las betas (1.30 y 1.01) indican que el retorno es casi todo exposición al mercado. La prueba Monte Carlo no rechaza que la selección dual sea equivalente a la aleatoria: $p=0.40$ y $p=0.18$ para el retorno, y $p=0.36$ y $p=0.22$ para el Sharpe (Fig.~\ref{fig:mc}). El clasificador solo tampoco la supera ($p=0.31$ y $p=0.26$).
+
+Con la regla del piso, en cambio, la misma estrategia parecería significativa (activo anual +19.8\,\% y +17.2\,\%, $p=0.047$ y $p=0.004$; Monte Carlo $p\le0.01$). Es decir, \emph{la significancia aparente de la estrategia dual se debe a la regla de simulación y no al modelo}.
+
+El regresor solo sin tecnología sí supera a la selección aleatoria con igual número de posiciones: su retorno (+256.5\,\%) frente a una mediana aleatoria de +33.3\,\% (percentiles 5--95: $[-9.7,+99.4]$) da $p<0.001$ para el retorno y $p=0.001$ para el Sharpe. En el universo con tecnología, el mismo regresor no lo logra ($-$18.5\,\%, $p=0.96$). La ventaja es entonces específica de un universo y no se extiende a la estrategia dual, que es la arquitectura central del trabajo.
+
+\input{tablas/tab_sig}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{wf_montecarlo.png}
+    \caption{Distribución del retorno total con selección aleatoria (mismo momento de entrada) frente al retorno de la estrategia dual (línea roja), con stop de trayectoria.}
+    \label{fig:mc}
+\end{figure*}
+
+\subsection{Sensibilidad al umbral y desglose anual}
+Los resultados cambian mucho con el umbral $\tau$ (Tabla~\ref{tab:umbral}): con tecnología el retorno va de $-$5.2\,\% ($\tau=0.50$) a +239.6\,\% ($\tau=0.62$, con solo 62 operaciones); sin tecnología, de +109.9\,\% con el umbral original ($\tau=0.58$) a +207.9\,\% con $\tau=0.50$. No hay un patrón estable que justifique el valor 0.58, y elegir un umbral mirando el periodo de prueba sería sobreajuste. El desglose anual (Tabla~\ref{tab:anual}) muestra que el dual con tecnología cayó $-$45.2\,\% en 2022 frente a $-$18.4\,\% de VOO y ganó en 2023 y 2024; el resultado agregado depende de unos pocos años.
+
+\input{tablas/tab_umbral}
+\input{tablas/tab_anual}
+
+\subsection{Variante exploratoria}
+Como una mejora acotada, se probó transformar las variables de cada acción en su rango percentil entre todas las acciones del mismo día, para volverlas comparables entre sí (\texttt{csrank}). Se evaluó con el mismo protocolo y se reporta íntegra, sin descartar ninguna variante (Tabla~\ref{tab:csrank}). No mejora el resultado: el dual con tecnología rinde +24.7\,\%, el dual sin tecnología +65.1\,\%, el IC es 0.00 y 0.01 y la prueba Monte Carlo da $p=0.84$ y $p=0.55$.
+
+\input{tablas/tab_csrank}
+
+\section{Discusión}
+\subsection{Por qué el resultado inicial no se sostiene}
+Cinco factores explican la diferencia entre el experimento inicial y la evaluación rigurosa.
+
+\textbf{(1) El piso del stop-loss es una opción gratuita.} Limitar $R$ a $-5$\,\% sin acortar las ganancias equivale a poseer una opción \emph{put} sin costo, ventaja que VOO no tiene. De hecho, el portafolio igualmente ponderado del universo, sin ninguna habilidad predictiva, rinde +224.9\,\% con el piso y solo +35.5\,\% con el stop de trayectoria (frente a +110.3\,\% de VOO). Además, el modelo selecciona acciones con una volatilidad (NATR) 54\,\% mayor al promedio del universo con tecnología y 40\,\% mayor sin tecnología; como el valor de la opción crece con la volatilidad, el piso beneficia justamente a las acciones que el modelo prefiere, y eso se interpreta como habilidad de selección (Monte Carlo $p\le0.01$).
+
+\textbf{(2) La semilla importa tanto como el modelo.} Con pocas operaciones (47 a 84 por experimento), cambiar la semilla desplaza el retorno decenas de puntos (Tabla~\ref{tab:semillas}).
+
+\textbf{(3) Los datos importan.} Dos descargas de los mismos tickers y fechas, con diferencias de hasta US\$3.8 en los precios ajustados, produjeron resultados distintos: la estrategia dual rindió +66.6\,\% y +60.0\,\% en una descarga previa y +44.0\,\% y +109.9\,\% en la final, y el corte único sin tecnología pasó de +77.4\,\% a +21.4\,\%. Una estrategia cuyo resultado cambia tanto con revisiones menores de precios no es una base sólida para inversión.
+
+\textbf{(4) Un solo periodo es insuficiente.} El corte inicial cubre 21 meses y 64 rebalanceos; el walk-forward cubre casi seis años y 211 rebalanceos, con regímenes distintos (2022 bajista, 2023--2024 dominado por la inteligencia artificial).
+
+\textbf{(5) El modelo casi no discrimina.} Un ROC-AUC de 0.50 y un IC de 0.02 implican que, en promedio, el modelo no ordena las acciones mejor que el azar; los resultados puntuales provienen de unas pocas operaciones.
+
+\subsection{Amenazas a la validez}
+\begin{itemize}
+  \item \textbf{Sesgo de selección del universo.} Las 100 acciones son grandes empresas actuales, elegidas con conocimiento posterior de su desempeño; el portafolio igualmente ponderado del universo ya supera a VOO con el piso. Este sesgo favorece a las estrategias evaluadas, de modo que las conclusiones negativas son conservadoras.
+  \item \textbf{Ejecución.} Se asume entrada al cierre del día de la señal, sin deslizamiento (\emph{slippage}) ni impuestos; el stop se activa al cierre diario, no intradía. La comisión se cobra en cada rebalanceo aunque la acción se repita, lo que penaliza la rotación.
+  \item \textbf{Múltiples pruebas.} Se evaluaron cinco estrategias, dos universos, dos reglas de liquidez, dos reglas de stop y dos variantes de variables. Los $p$-valores individuales no están corregidos por esa multiplicidad \cite{harvey2016cross,bailey2014deflated}.
+  \item \textbf{Hiperparámetros.} No se ajustaron en una partición de validación; los del cuaderno se mantuvieron fijos para no introducir sobreajuste adicional.
+  \item \textbf{Datos.} Yahoo Finance puede revisar los precios ajustados entre descargas, y esto cambia los resultados. Para reproducir exactamente las cifras de este documento hay que usar el archivo de datos descargado, no descargarlo de nuevo.
+\end{itemize}
+
+\subsection{El hallazgo exploratorio del regresor sin tecnología}
+El regresor solo en el universo sin tecnología es el único resultado que sobrevive a casi todas las pruebas: supera a la selección aleatoria con $p<0.001$, rinde más que VOO con menor caída máxima, gana en 5 de 6 años y apareció también en una descarga previa de los datos. Aun así, hay tres razones para no tratarlo como alpha demostrado. Primero, se identificó después de observar diez variantes, por lo que su $p$-valor Monte Carlo no está ajustado por esa búsqueda (aun con una corrección conservadora de Bonferroni por las 14 pruebas Monte Carlo realizadas seguiría por debajo de 0.01). Segundo, la prueba relevante para el inversionista, su retorno activo frente a VOO, no es significativa al 5\,\% ($p=0.14$): la prueba Monte Carlo demuestra que supera a elegir al azar dentro del universo (que rinde poco, +38\,\% en promedio), no que supere a VOO con certeza. Tercero, el mismo regresor pierde en el universo con tecnología ($-$18.5\,\%), y la ventaja del universo sin tecnología es compatible con un efecto específico del periodo o del universo. Por eso se presenta como una hipótesis para confirmar con datos posteriores, otro universo y un periodo de prueba reservado desde el inicio.
+
+\subsection{Implicaciones}
+Los resultados no demuestran que el aprendizaje automático no pueda generar alpha. Muestran que, con variables técnicas de corto plazo y un horizonte de siete sesiones, la arquitectura dual propuesta no produce un alpha distinguible del azar una vez que se corrigen las reglas de simulación, y que cualquier resultado positivo es frágil frente a la semilla, los datos y el stop-loss. Un trabajo posterior debería ampliar la información (fundamentales, datos alternativos), usar un universo libre de sesgo de supervivencia, evaluar horizontes mayores con costos de rotación explícitos y confirmar la variante del regresor en un periodo no usado.
+
+\section{Conclusiones}
+\begin{enumerate}
+  \item El experimento inicial de corte único (+37.8\,\% y +77.4\,\% frente a +27.6\,\% de VOO) no es robusto: depende de un stop-loss como piso sobre el retorno final, que equivale a una opción gratuita; de la semilla del modelo; y de la descarga de datos (la re-ejecución dio +49.4\,\% y +21.4\,\%).
+  \item La capacidad predictiva es esencialmente nula: ROC-AUC de 0.502--0.504 e IC de 0.016--0.025 en 24 ventanas walk-forward.
+  \item Con validación walk-forward (211 rebalanceos, 2021--2026) y un stop-loss ejecutable, la estrategia dual no supera a VOO (+44.0\,\% y +109.9\,\% frente a +110.3\,\%) y su alpha anual no es distinguible de cero ($p=0.89$ y $p=0.85$); no se rechaza $H_0$.
+  \item La selección dual no supera a una selección aleatoria con el mismo momento de entrada ($p=0.40$ y $p=0.18$).
+  \item Como hallazgo exploratorio, el regresor solo en el universo sin tecnología supera a la selección aleatoria ($p<0.001$) y rinde +256.5\,\% frente a +110.3\,\% de VOO, pero su ventaja sobre VOO no es significativa al 5\,\% ($p=0.14$) y requiere confirmación fuera de muestra.
+  \item La contribución principal es metodológica: un protocolo reproducible, integrado en el cuaderno, que detecta y cuantifica los sesgos que producen resultados aparentemente favorables.
+\end{enumerate}
+
+\textbf{Trabajo futuro.} Confirmar el regresor sin tecnología en datos posteriores y en otro universo; incorporar costos de rotación por posición; usar constituyentes históricos del índice; ampliar variables y horizontes; ajustar hiperparámetros con validación anidada; fijar y publicar el conjunto de datos; y corregir la significancia por múltiples pruebas (Sharpe deflactado).
+
+\appendices
+\section{Variables del modelo}
+Las 16 variables son: retornos logarítmicos de 1, 2, 3 y 5 sesiones rezagados; razón EMA 10/50 menos uno; distancia a la media móvil de 20 sesiones; pendiente a 5 sesiones; RSI-14; MACD, señal e histograma normalizados por el precio; \%B de Bollinger; NATR-14; cambio logarítmico del volumen; retorno logarítmico del VIX; y distancia del VIX a su media de 20 sesiones.
+
+\section{Reproducibilidad}
+Todo el análisis está en el cuaderno \texttt{notebooks/quantitative-alpha-sp500-xgboost.ipynb}, que se ejecuta de forma local o en Google Colab con las dependencias de \texttt{requirements.txt}. La Zona 5 contiene la validación walk-forward, los baselines y las pruebas de significancia, y guarda sus resultados como archivos CSV en la carpeta \texttt{output/04\_Graficas\_y\_Tablas} (prefijo \texttt{05\_}). Con esos archivos:
+\begin{itemize}
+  \item \texttt{python escrito/make\_tables\_tex.py} genera las tablas de este documento.
+  \item \texttt{python escrito/make\_figures.py} genera las figuras estáticas de resultados.
+\end{itemize}
+
+\section*{Agradecimientos}
+El autor agradece a Alejandro Proaño por la dirección de este trabajo.
+
+\ifCLASSOPTIONcaptionsoff
+  \newpage
+\fi
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
