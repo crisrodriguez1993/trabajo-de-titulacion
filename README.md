@@ -117,14 +117,14 @@ flowchart TD
 
 ## Thesis Poster
 
-The current results poster is [`poster_v2.pdf`](poster_v2.pdf), which reports the Zone 5 walk-forward validation. Its content is in [`docs/poster_v2.md`](docs/poster_v2.md). [`poster_v1.pdf`](poster_v1.pdf) is kept only as history: it shows the initial single-split experiment, which Zone 5 showed to be not robust.
+The current results poster reports the Zone 5 walk-forward validation, in Spanish ([`poster_v2.pdf`](poster_v2.pdf), content in [`docs/poster_v2.md`](docs/poster_v2.md)) and in English ([`poster_v2_english.pdf`](poster_v2_english.pdf), content in [`docs/poster_v2_english.md`](docs/poster_v2_english.md)). [`poster_v1.pdf`](poster_v1.pdf) is kept only as history: it shows the initial single-split experiment, which Zone 5 showed to be not robust.
 
 After running the notebook, regenerate the poster (figures included) with:
 
 ```bash
 pip install -r docs/requirements.txt   # requires Google Chrome
-python escrito/make_figures.py         # figure shared with the thesis
-python docs/build_poster_v2.py
+python docs/build_poster_v2.py --lang es   # poster_v2.pdf
+python docs/build_poster_v2.py --lang en   # poster_v2_english.pdf
 ```
 
 ---
