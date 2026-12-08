@@ -117,11 +117,14 @@ flowchart TD
 
 ## Thesis Poster
 
-The results poster is available at the project root: [`poster_v1.pdf`](poster_v1.pdf). **It reflects the initial single-split experiment and predates the Zone 5 validation; it is pending an update.** Its content is written in [`docs/results.md`](docs/results.md) and the PDF is regenerated (figures included) from the notebook outputs with:
+The current results poster is [`poster_v2.pdf`](poster_v2.pdf), which reports the Zone 5 walk-forward validation. Its content is in [`docs/poster_v2.md`](docs/poster_v2.md). [`poster_v1.pdf`](poster_v1.pdf) is kept only as history: it shows the initial single-split experiment, which Zone 5 showed to be not robust.
+
+After running the notebook, regenerate the poster (figures included) with:
 
 ```bash
 pip install -r docs/requirements.txt   # requires Google Chrome
-python docs/build_poster.py
+python escrito/make_figures.py         # figure shared with the thesis
+python docs/build_poster_v2.py
 ```
 
 ---
