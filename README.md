@@ -117,14 +117,15 @@ flowchart TD
 
 ## Thesis Poster
 
-The current results poster reports the Zone 5 walk-forward validation, in Spanish ([`poster_v2.pdf`](poster_v2.pdf), content in [`docs/poster_v2.md`](docs/poster_v2.md)) and in English ([`poster_v2_english.pdf`](poster_v2_english.pdf), content in [`docs/poster_v2_english.md`](docs/poster_v2_english.md)). [`poster_v1.pdf`](poster_v1.pdf) is kept only as history: it shows the initial single-split experiment, which Zone 5 showed to be not robust.
+The poster to present is [`poster_v3.pdf`](poster_v3.pdf): A0 portrait, in the USFQ Posgrados format (Introducción, Materiales, Metodología, Resultados, Trabajo Futuro, Conclusión). It reports the Zone 5 walk-forward validation. Its layout is in [`docs/poster_v3.html`](docs/poster_v3.html), and its figures are generated from the notebook outputs.
 
-After running the notebook, regenerate the poster (figures included) with:
+Earlier versions are kept as history: [`poster_v2.pdf`](poster_v2.pdf) (Spanish) and [`poster_v2_english.pdf`](poster_v2_english.pdf) (English) use a different layout, and [`poster_v1.pdf`](poster_v1.pdf) shows the initial single-split experiment, which Zone 5 showed to be not robust.
+
+After running the notebook, regenerate the poster with:
 
 ```bash
 pip install -r docs/requirements.txt   # requires Google Chrome
-python docs/build_poster_v2.py --lang es   # poster_v2.pdf
-python docs/build_poster_v2.py --lang en   # poster_v2_english.pdf
+python docs/build_poster_v3.py         # poster_v3.pdf
 ```
 
 ---
