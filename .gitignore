@@ -13,3 +13,6 @@ output/*
 # Excepción: dataset crudo de precios, para poder reproducir exactamente las cifras de la tesis
 !output/01_Datos_Raw/
 !output/01_Datos_Raw/*.parquet
+
+# Excepción: plantilla HTML del póster
+!docs/*.html

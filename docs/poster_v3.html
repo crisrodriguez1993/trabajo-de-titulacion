@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 3179px 4494px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 3179px; height: 4494px; overflow: hidden; background: #fff; }
+  .poster { position: relative; width: 3179px; height: 4494px; padding: 0 180px; font-family: "Times New Roman", Times, serif; color: #1a1a1a; }
+
+  /* Encabezado */
+  .logo { position: absolute; left: 70px; top: 40px; width: 560px; }
+  header { text-align: center; padding: 40px 80px 0 700px; height: 500px; }
+  header h1 { font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif; font-size: 80px; line-height: 1.14; color: #404040; margin: 0 0 26px; font-weight: normal; }
+  header .autores { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 54px; margin: 0; }
+  header .afil { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 48px; margin: 10px 0 0; }
+
+  /* Banners rojos de sección */
+  .banner { background: #B41E1E; color: #fff; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 72px; text-align: center; margin: 0 0 22px; padding: 6px 0 12px; }
+  .banner.izq { border-radius: 0 110px 0 0; width: 84%; }
+  .banner.der { border-radius: 110px 0 0 0; margin-left: 16%; width: 84%; }
+  .banner.ancho { border-radius: 110px 0 110px 0; margin: 14px 0 26px; }
+
+  .fila { display: flex; gap: 90px; }
+  .fila > section { flex: 1 1 0; min-width: 0; }
+  ul { margin: 0; padding-left: 56px; font-size: 40px; line-height: 1.3; text-align: justify; }
+  li { margin-bottom: 11px; }
+  li::marker { color: #555; }
+
+  /* Metodología */
+  .flujo { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; grid-template-rows: auto 80px auto; align-items: center; margin: 0 0 26px; }
+  .caja { border-radius: 40px; color: #fff; text-align: center; padding: 26px 24px; font-size: 48px; line-height: 1.2; min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
+  .caja b { display: block; font-size: 54px; margin-bottom: 4px; }
+  .caja small { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 36px; }
+  .roja { background: #B41E1E; }
+  .gris { background: #404040; }
+  .flecha { text-align: center; color: #8A8A8A; font-size: 70px; line-height: 1; }
+  .flecha.abajo { grid-column: 1; grid-row: 2; }
+
+  /* Resultados */
+  .intro-res { font-size: 42px; line-height: 1.28; margin: 0 0 18px; }
+  .figuras { display: flex; gap: 60px; margin-bottom: 22px; }
+  .figuras figure { margin: 0; flex: 1 1 0; }
+  .figuras img { width: 100%; display: block; }
+  figcaption { font-style: italic; font-size: 34px; line-height: 1.25; color: #444; margin-top: 12px; }
+  table { border-collapse: collapse; margin: 18px auto 0; width: 2400px; font-size: 41px; }
+  th { background: #B41E1E; color: #fff; padding: 8px 18px; font-weight: bold; }
+  td { padding: 6px 18px; text-align: center; }
+  td:first-child { text-align: left; }
+  tr:nth-child(even) td { background: #ececec; }
+  tr.voo td { font-weight: bold; border-top: 3px solid #B41E1E; }
+  .nota { font-size: 30px; text-align: center; margin: 8px 0 0; color: #333; }
+
+  /* Trabajo futuro */
+  .ruta { font-size: 36px; margin: 0 0 14px; }
+  .paso { background: #404040; color: #fff; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 38px; text-align: center; padding: 10px 14px; border-radius: 14px; }
+  .paso.final { background: #B41E1E; }
+  .paso-flecha { text-align: center; color: #8A8A8A; font-size: 30px; line-height: 1; height: 32px; overflow: hidden; }
+
+  /* Pie */
+  .pie { position: absolute; left: 0; bottom: 0; width: 3179px; height: 140px; }
+  .pie svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .agradecimiento { position: absolute; left: 180px; bottom: 100px; font-size: 30px; font-style: italic; color: #333; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <img class="logo" src="assets/usfq_posgrados.png" alt="USFQ Posgrados">
+  <header>
+    <h1>Selección cuantitativa de acciones del S&amp;P 500 con XGBoost dual: evaluación walk-forward frente al benchmark VOO</h1>
+    <p class="autores">Cristian Rodríguez · Alejandro Proaño (Tutor)</p>
+    <p class="afil">Universidad San Francisco de Quito — Maestría en Inteligencia Artificial</p>
+  </header>
+
+  <div class="fila">
+    <section>
+      <h2 class="banner izq">Introducción</h2>
+      <ul>
+        <li>Superar de forma sostenida al S&amp;P 500 (ETF <b>VOO</b>) es uno de los problemas más difíciles de las finanzas cuantitativas, y los resultados de un backtest se sobreajustan con facilidad.</li>
+        <li>El cuaderno construye un modelo <b>dual XGBoost</b>: un clasificador de la probabilidad de alpha positivo y un regresor del alpha esperado. Se compra solo cuando ambos coinciden.</li>
+        <li>Un experimento inicial de corte único parecía superar a VOO (+77.4&nbsp;% sin tecnología frente a +27.6&nbsp;%), pero estaba expuesto a varias fuentes de sesgo.</li>
+        <li><b>Objetivo:</b> evaluar con rigor, mediante validación walk-forward, baselines y pruebas de significancia, si el modelo genera un alpha distinguible del azar.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="banner der">Materiales</h2>
+      <ul>
+        <li>Precios diarios ajustados de Yahoo Finance: 100 acciones del S&amp;P 500 (18 de tecnología, 7 de comunicación y 75 de otros sectores), el ETF VOO y el índice ^VIX, del 2 de enero de 2018 al 26 de noviembre de 2026 (228,279 registros).</li>
+        <li>Matriz de modelado: 221,900 observaciones con 16 variables estacionarias (14 técnicas y 2 del VIX). Objetivo a 7 sesiones: alpha continuo frente a VOO y etiqueta binaria (49.69&nbsp;% positivos).</li>
+        <li>Dos universos: <b>con Tech</b> (100 acciones) y <b>sin Tech</b> (75, sin tecnología ni comunicación).</li>
+        <li><b>Corte único:</b> 80/20 cronológico con embargo de 7 sesiones (176,300 filas de entrenamiento y 44,300 de prueba; feb. 2025 – nov. 2026).</li>
+        <li><b>Walk-forward:</b> ventana expansiva reentrenada cada 63 sesiones, con 24 ventanas fuera de muestra y 211 rebalanceos (ene. 2021 – nov. 2026).</li>
+        <li>El conjunto de datos está versionado en el repositorio: Yahoo Finance puede revisar precios ajustados y los resultados cambian.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2 class="banner ancho">Metodología</h2>
+    <div class="flujo">
+      <div class="caja roja"><b>1. Datos crudos</b>100 acciones + VOO + ^VIX</div>
+      <div class="flecha">➜</div>
+      <div class="caja roja"><b>2. Variables y objetivos</b><small>16 estacionarias · alpha a 7 sesiones</small></div>
+      <div class="flecha">➜</div>
+      <div class="caja roja"><b>3. Modelo dual</b><small>XGBoost Classifier + Regressor · Prob ≥ 0.58 y alpha &gt; 0</small></div>
+      <div class="flecha abajo">⬇</div>
+      <div class="caja gris" style="grid-column:1;grid-row:3"><b>4. Simulación</b><small>Top-5 · stop-loss −5&nbsp;% · VIX ≤ 32 · comisión 0.10&nbsp;%</small></div>
+      <div class="flecha" style="grid-column:2;grid-row:3">➜</div>
+      <div class="caja gris" style="grid-column:3;grid-row:3"><b>5. Validación walk-forward</b><small>24 ventanas trimestrales con embargo</small></div>
+      <div class="flecha" style="grid-column:4;grid-row:3">➜</div>
+      <div class="caja gris" style="grid-column:5;grid-row:3"><b>6. Significancia</b><small>IC · bootstrap · alpha vs VOO · Monte Carlo</small></div>
+    </div>
+    <ul>
+      <li><b>Dos reglas de stop-loss de −5&nbsp;%:</b> el <i>piso</i> (Zona 4) limita el retorno final a máx(ret, −5&nbsp;%), lo que equivale a una opción <i>put</i> gratuita que VOO no tiene; la <i>trayectoria</i> sale en el primer cierre diario con pérdida ≥ 5&nbsp;%, que es lo que un inversionista podría ejecutar.</li>
+      <li><b>Baselines y pruebas:</b> clasificador solo, regresor solo, momentum Top-5, equal-weight y VOO; coeficiente de información (IC), bootstrap por bloques del retorno activo, regresión de alpha frente a VOO y Monte Carlo con selección aleatoria y el mismo momento de entrada.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="banner ancho">Resultados</h2>
+    <p class="intro-res">El experimento inicial no es robusto: el mismo código dio <b>+77.4&nbsp;%</b> y <b>+21.4&nbsp;%</b> (sin Tech) al cambiar los datos descargados. En el walk-forward (2021–2026, 211 rebalanceos, $10,000 iniciales, stop de trayectoria, liquidez en VOO) el ROC-AUC es 0.502 y 0.504, y el IC, 0.016 y 0.025:</p>
+    <div class="figuras">
+      <figure><img src="figures_v3/fig1_semillas.png"><figcaption>Fig. 1. Retorno del corte único 80/20 según la semilla de XGBoost y la regla de stop-loss.</figcaption></figure>
+      <figure><img src="figures_v3/fig2_equity.png"><figcaption>Fig. 2. Curvas de capital walk-forward (2021–2026). La línea punteada aplica el piso de la Zona 4 (+449&nbsp;%).</figcaption></figure>
+      <figure><img src="figures_v3/fig3_montecarlo.png"><figcaption>Fig. 3. Retorno con selección aleatoria (mismo momento de entrada) frente a la estrategia dual.</figcaption></figure>
+    </div>
+    <table>
+      <tr><th style="text-align:left">Estrategia (walk-forward 2021–2026)</th><th>Retorno</th><th>Sharpe</th><th>Máx. DD</th><th>Alpha anual (p)</th><th>Monte Carlo p</th></tr>
+      <tr><td>Dual con Tech (100)</td><td>+44.0&nbsp;%</td><td>0.24</td><td>−58.4&nbsp;%</td><td>−4.7&nbsp;% (0.89)</td><td>0.40</td></tr>
+      <tr><td>Dual sin Tech (75)</td><td>+109.9&nbsp;%</td><td>0.50</td><td>−24.2&nbsp;%</td><td>+1.2&nbsp;% (0.85)</td><td>0.18</td></tr>
+      <tr><td>Regresor solo, sin Tech*</td><td>+256.5&nbsp;%</td><td>0.93</td><td>−18.9&nbsp;%</td><td>+11.1&nbsp;% (0.14)</td><td>&lt; 0.001</td></tr>
+      <tr><td>Equal-weight sin Tech</td><td>+38.0&nbsp;%</td><td>0.18</td><td>−15.4&nbsp;%</td><td>—</td><td>—</td></tr>
+      <tr class="voo"><td>VOO (buy &amp; hold)</td><td>+110.3&nbsp;%</td><td>0.64</td><td>−22.5&nbsp;%</td><td>—</td><td>—</td></tr>
+    </table>
+    <p class="nota">* Hallazgo exploratorio, identificado después de revisar varias variantes; los p-valores no están corregidos por múltiples pruebas.</p>
+  </section>
+
+  <div class="fila" style="margin-top:18px">
+    <section>
+      <h2 class="banner izq">Trabajo Futuro</h2>
+      <p class="ruta">Hoja de ruta para confirmar y extender los resultados:</p>
+      <div class="paso">1. Confirmar el regresor sin Tech con datos posteriores y otro universo</div><div class="paso-flecha">⬇</div>
+      <div class="paso">2. Universo sin sesgo de supervivencia (constituyentes históricos)</div><div class="paso-flecha">⬇</div>
+      <div class="paso">3. Más información: fundamentales y horizonte de 21 sesiones</div><div class="paso-flecha">⬇</div>
+      <div class="paso">4. Costos de rotación y deslizamiento por posición</div><div class="paso-flecha">⬇</div>
+      <div class="paso final">5. Validación anidada y corrección por múltiples pruebas</div>
+    </section>
+    <section>
+      <h2 class="banner der">Conclusión</h2>
+      <ul>
+        <li>El experimento inicial <b>no se sostiene</b>: depende del piso del stop-loss, de la semilla y de la descarga de datos.</li>
+        <li>La estrategia dual <b>no supera a VOO</b> (+44.0&nbsp;% y +109.9&nbsp;% frente a +110.3&nbsp;%); su alpha no difiere de cero (p = 0.89 y 0.85) y su selección no supera a una aleatoria.</li>
+        <li>Como hallazgo exploratorio, el regresor solo sin Tech supera a la selección aleatoria (p &lt; 0.001), pero su ventaja sobre VOO no es significativa (p = 0.14) y requiere confirmación fuera de muestra.</li>
+        <li><b>Contribución:</b> un protocolo reproducible, integrado en el cuaderno, que cuantifica los sesgos de un backtest.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="agradecimiento">Agradecimientos: Alejandro Proaño, por la dirección de este trabajo. Datos de mercado: Yahoo Finance.</div>
+  <div class="pie">
+    <svg viewBox="0 0 3179 200" preserveAspectRatio="none">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#C9C9C9"/><stop offset="1" stop-color="#4A4A4A"/></linearGradient></defs>
+      <path d="M0,90 C700,30 1500,150 2300,70 C2700,30 2950,60 3179,40 L3179,200 L0,200 Z" fill="url(#g)"/>
+    </svg>
+  </div>
+</div>
+</body>
+</html>
