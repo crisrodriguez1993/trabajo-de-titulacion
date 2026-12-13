@@ -16,3 +16,4 @@ docs/
 poster_*.pdf
 formato_escrito.txt
 .DS_Store
+notebooks/executed.ipynb

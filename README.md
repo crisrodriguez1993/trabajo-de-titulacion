@@ -123,15 +123,16 @@ The results poster is available at [`poster.pdf`](poster.pdf) (A0, USFQ Posgrado
 
 ## Execution Instructions
 
-The whole study, including the walk-forward validation, is in `notebooks/quantitative-alpha-sp500-xgboost.ipynb`. *Cell 1A* detects the environment: in Google Colab it uses Google Drive, and anywhere else it stores data, models, and charts in an `output/` folder at the project root.
+The whole study, including the walk-forward validation, is in `notebooks/quantitative-alpha-sp500-xgboost.ipynb`. *Cell 1A* detects the environment: in Google Colab it stores everything in Google Drive, and anywhere else it uses an `output/` folder at the project root (created automatically).
 
-> **Data vintage.** The price dataset is not stored in this repository. Yahoo Finance can revise adjusted prices between downloads (for example, retroactive dividend adjustments), so results can differ slightly from run to run. Cached files in the data folders are reused; delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
+> **Tested with** Python 3.15, from a fresh clone and a fresh virtual environment, with the packages in `requirements.txt` plus `jupyter`. Other Python versions were not tested.
 
 ### Option A: Run on Google Colab
 1. Open `notebooks/quantitative-alpha-sp500-xgboost.ipynb` in [Google Colab](https://colab.research.google.com/).
-2. Run all cells sequentially from *Zone 1* through *Zone 5* (Runtime -> Run all). Authorize Google Drive access when *Cell 1A* asks for it; the notebook creates the directory structure for cached datasets, charts, and trained models.
+2. **Adjust the storage path in *Cell 1A*.** The variable `RUTA_BASE` points to the author's Google Drive folder (`/content/drive/MyDrive/12. Software Projects/...`). Change it to a folder in *your* Drive, for example `/content/drive/MyDrive/trabajo-de-titulacion`. The notebook creates the subfolders (raw data, processed data, models, charts and tables) by itself.
+3. Run all cells sequentially from *Zone 1* through *Zone 5* (Runtime -> Run all) and authorize Google Drive access when *Cell 1A* asks for it.
 
-### Option B: Local Execution (Python 3.10+)
+### Option B: Local Execution
 1. Clone this repository:
    ```bash
    git clone https://github.com/crisrodriguez1993/trabajo-de-titulacion.git
@@ -147,9 +148,32 @@ The whole study, including the walk-forward validation, is in `notebooks/quantit
 
 3. Open the notebook in VS Code or Jupyter and run the cells in order, or run it headless:
    ```bash
-   jupyter nbconvert --to notebook --execute --inplace notebooks/quantitative-alpha-sp500-xgboost.ipynb
+   jupyter nbconvert --to notebook --execute --output executed.ipynb notebooks/quantitative-alpha-sp500-xgboost.ipynb
    ```
-   A full run takes roughly 15–20 minutes (data download, model training, and the Zone 5 simulations).
+   No path needs to be changed: data, models, charts and tables are written to `output/`.
+
+A full run takes about **6 minutes** (measured on a 10-core Mac from a fresh clone, including the Yahoo Finance download, model training and the Zone 5 simulations); slower machines or Colab may take longer. The notebook already contains the stored outputs of the author's run, so you can read the results without executing anything.
+
+### How to know the run went well
+The Zone 5 tables are saved as CSV files with the prefix `05_` in `output/04_Graficas_y_Tablas/`. Some quantities are stable across runs and some are not (see the next section):
+
+| Quantity | Expected | Stable across downloads? |
+| :--- | :--- | :---: |
+| `VOO` buy-and-hold over the walk-forward period | about +110% | Yes |
+| Walk-forward ROC-AUC | about 0.50 | Yes |
+| Information coefficient | about 0.02 | Yes |
+| Dual strategy vs. `VOO` | no clear outperformance | Qualitatively |
+| Absolute return of each strategy | varies widely | No |
+
+### Data vintage: results depend on the download date
+The price dataset is not stored in this repository, and Yahoo Finance recomputes its *adjusted* prices retroactively whenever a stock pays a dividend. Two downloads made days apart can therefore differ. In a check made five days after the author's download, 5 of the 102 tickers (ADP, BKNG, BLK, CB, WMT) differed by 0.2%-0.6% in their adjusted closing prices, with identical volumes and dates. That was enough to change strategy returns by tens of percentage points: for example, the dual strategy with Tech went from +44.0% to +30.9%, and the regressor-only strategy without Tech from +256.5% to +181.7%. XGBoost itself is deterministic (identical predictions across separate processes with the same data), so these differences come from the data. This sensitivity is itself one of the findings of the study. Do not expect to reproduce the author's absolute returns exactly; the qualitative conclusions are what should hold.
+
+Cached files in the data folders are reused: delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
+
+### Troubleshooting
+* **`RuntimeError: No se pudo descargar: [...]` in *Cell 1A*.** Yahoo Finance fails intermittently. The notebook retries each ticker five times and stops if any is still missing, so that incomplete data is never saved. Just run the cell again.
+* **Colab asks for Drive permissions or cannot find the folder.** Check the `RUTA_BASE` value in *Cell 1A* (Option A, step 2).
+* **Slow run.** The Zone 5 walk-forward trains 24 windows per universe and feature variant; it is cached in the processed-data folder (`FORZAR_WF = True` forces retraining).
 
 ---
 
