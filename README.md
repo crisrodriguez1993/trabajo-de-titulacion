@@ -166,7 +166,20 @@ The Zone 5 tables are saved as CSV files with the prefix `05_` in `output/04_Gra
 | Absolute return of each strategy | varies widely | No |
 
 ### Data vintage: results depend on the download date
-The price dataset is not stored in this repository, and Yahoo Finance recomputes its *adjusted* prices retroactively whenever a stock pays a dividend. Two downloads made days apart can therefore differ. In a check made five days after the author's download, 5 of the 102 tickers (ADP, BKNG, BLK, CB, WMT) differed by 0.2%-0.6% in their adjusted closing prices, with identical volumes and dates. That was enough to change strategy returns by tens of percentage points: for example, the dual strategy with Tech went from +44.0% to +30.9%, and the regressor-only strategy without Tech from +256.5% to +181.7%. XGBoost itself is deterministic (identical predictions across separate processes with the same data), so these differences come from the data. This sensitivity is itself one of the findings of the study. Do not expect to reproduce the author's absolute returns exactly; the qualitative conclusions are what should hold.
+The price dataset is not stored in this repository, and Yahoo Finance recomputes its *adjusted* prices retroactively whenever a stock pays a dividend. Two downloads made days apart can therefore differ. In a check made five days after the author's download, 5 of the 102 tickers (ADP, BKNG, BLK, CB, WMT) differed by 0.2%-0.6% in their adjusted closing prices, with identical volumes and dates. That was enough to change strategy returns by tens of percentage points: for example, the dual strategy with Tech went from +44.0% to +30.9%, and the regressor-only strategy without Tech from +256.5% to +181.7%. XGBoost itself is deterministic (identical predictions across separate processes with the same data), so these differences come from the data. This sensitivity is itself one of the findings of the study. Without the author's dataset, do not expect to reproduce the absolute returns exactly; the qualitative conclusions are what should hold. To reproduce the exact figures, use the dataset below.
+
+### Reproducing the author's exact figures
+The adjusted-price file used for the reported results (Zone 5, 100 stocks + `VOO` + `^VIX`, 2018-01-02 to 2026-11-26) is shared outside the repository:
+
+* Download: [precios_100_2018-01-01_a_2026-11-27.parquet](https://drive.google.com/file/d/17_kIyGkjYImyAuYZXIYGL0dK4LHuOxRM/view?usp=sharing) (9 MB)
+* SHA-256: `af83183df01dc2a99618c30140b51ab97585b0944d84dc71404d9ba306a6d4bb`
+
+Place it, keeping the exact file name, in the raw-data folder **before** running *Cell 1A*:
+
+* Local execution: `output/01_Datos_Raw/` (create the folders if they do not exist).
+* Google Colab: the `01_Datos_Raw` subfolder inside your `RUTA_BASE`.
+
+*Cell 1A* detects the file as cached data and skips the Yahoo Finance download. You can check the download with `shasum -a 256 precios_100_2018-01-01_a_2026-11-27.parquet` (macOS/Linux).
 
 Cached files in the data folders are reused: delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
 
