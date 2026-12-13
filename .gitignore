@@ -17,3 +17,6 @@ poster_*.pdf
 formato_escrito.txt
 .DS_Store
 notebooks/executed.ipynb
+
+# Copia local del escrito final: contiene datos personales (C.I.), no se sube a GitHub
+trabajo_titulacion.pdf
