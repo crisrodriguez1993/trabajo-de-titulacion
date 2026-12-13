@@ -13,6 +13,6 @@ output/*
 # Material fuera del repositorio (se conserva solo en local): escrito, pósters, plantillas
 escrito/
 docs/
-poster*.pdf
+poster_*.pdf
 formato_escrito.txt
 .DS_Store

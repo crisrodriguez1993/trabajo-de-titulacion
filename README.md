@@ -115,6 +115,12 @@ flowchart TD
 
 ---
 
+## Thesis Poster
+
+The results poster is available at [`poster.pdf`](poster.pdf) (A0, USFQ Posgrados format). It summarizes the walk-forward validation of Zone 5.
+
+---
+
 ## Execution Instructions
 
 The whole study, including the walk-forward validation, is in `notebooks/quantitative-alpha-sp500-xgboost.ipynb`. *Cell 1A* detects the environment: in Google Colab it uses Google Drive, and anywhere else it stores data, models, and charts in an `output/` folder at the project root.
