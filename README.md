@@ -115,26 +115,11 @@ flowchart TD
 
 ---
 
-## Thesis Poster
-
-The poster to present is [`poster_v3.pdf`](poster_v3.pdf): A0 portrait, in the USFQ Posgrados format (Introducción, Materiales, Metodología, Resultados, Trabajo Futuro, Conclusión). It reports the Zone 5 walk-forward validation. Its layout is in [`docs/poster_v3.html`](docs/poster_v3.html), and its figures are generated from the notebook outputs.
-
-Earlier versions are kept as history: [`poster_v2.pdf`](poster_v2.pdf) (Spanish) and [`poster_v2_english.pdf`](poster_v2_english.pdf) (English) use a different layout, and [`poster_v1.pdf`](poster_v1.pdf) shows the initial single-split experiment, which Zone 5 showed to be not robust.
-
-After running the notebook, regenerate the poster with:
-
-```bash
-pip install -r docs/requirements.txt   # requires Google Chrome
-python docs/build_poster_v3.py         # poster_v3.pdf
-```
-
----
-
 ## Execution Instructions
 
 The whole study, including the walk-forward validation, is in `notebooks/quantitative-alpha-sp500-xgboost.ipynb`. *Cell 1A* detects the environment: in Google Colab it uses Google Drive, and anywhere else it stores data, models, and charts in an `output/` folder at the project root.
 
-> **Data vintage.** Yahoo Finance can revise adjusted prices between downloads, and the results change when that happens. Cached files in the data folders are reused; delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
+> **Data vintage.** The price dataset is not stored in this repository. Yahoo Finance can revise adjusted prices between downloads (for example, retroactive dividend adjustments), so results can differ slightly from run to run. Cached files in the data folders are reused; delete them (or set `FORZAR_DESCARGA = True`) only when you want to download again.
 
 ### Option A: Run on Google Colab
 1. Open `notebooks/quantitative-alpha-sp500-xgboost.ipynb` in [Google Colab](https://colab.research.google.com/).
@@ -159,14 +144,6 @@ The whole study, including the walk-forward validation, is in `notebooks/quantit
    jupyter nbconvert --to notebook --execute --inplace notebooks/quantitative-alpha-sp500-xgboost.ipynb
    ```
    A full run takes roughly 15–20 minutes (data download, model training, and the Zone 5 simulations).
-
-### Thesis document
-After running the notebook, the tables and figures of the written thesis are generated from the Zone 5 CSV files:
-```bash
-python escrito/make_tables_tex.py
-python escrito/make_figures.py
-```
-The LaTeX source is [`escrito/trabajo_titulacion.tex`](escrito/trabajo_titulacion.tex) (USFQ / IEEEtran format) and its compiled PDF is next to it.
 
 ---
 
