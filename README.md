@@ -60,7 +60,7 @@ flowchart TD
 ## Methodological Breakdown by Zone
 
 1. *Zone 1 — Data Ingestion & Financial Diagnostics (1A – 1D):*
-   * Automated download with local caching (.parquet) of daily adjusted series (2018–2026) for 100 representative equities across all 11 GICS sectors of the S&P 500, the *VOO* ETF, and the *^VIX* volatility index.
+   * Automated download with local caching (.parquet) of daily adjusted series (2018–2026) for 100 representative equities grouped into eight sector groups by the notebook (Technology, Communication, Financials, Healthcare, Industrials, Consumer Defensive, Consumer Cyclical, and Energy/Materials/Utilities), the *VOO* ETF, and the *^VIX* volatility index.
    * Exploratory analysis of nominal prices, single-stock capital simulator against VOO, and Base-100 normalized sector comparison to diagnose post-AI market concentration.
 
 2. *Zone 2 — Stationary Feature Engineering & Dual Targets (2A – 2C):*
