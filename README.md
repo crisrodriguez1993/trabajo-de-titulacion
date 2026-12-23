@@ -1,13 +1,5 @@
 # Quantitative Portfolio Selection System vs. S&P 500 via Dual XGBoost Architecture
 
-| | |
-| :--- | :--- |
-| **Author** | Cristian Rodríguez |
-| **Student code** | 00341440 |
-| **Advisor** | Alejandro Proaño |
-| **Program** | Maestría en Inteligencia Artificial, Universidad San Francisco de Quito (USFQ) |
-| **Version** | `v1.0.1` (final delivery) |
-
 Thesis project focused on the design, out-of-sample validation, and financial backtesting of a supervised machine learning engine for selecting *S&P 500* equities capable of generating excess returns (*Alpha*) over the passive *VOO* benchmark. The system integrates macroeconomic volatility regime filters (*^VIX*) and empirically evaluates the structural impact of the technology sector following the Artificial Intelligence market surge.
 
 ### Company Universe Downloaded by the Notebook
